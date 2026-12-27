@@ -1,0 +1,48 @@
+name: Apply verified Hugo Pine 1.3.5 files (one-time)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apply:
+    if: github.repository == 'dreamay/hugo-theme-pine' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact archive and baseline files
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib,json,pathlib,zipfile,stat
+          archive=pathlib.Path('pine-v135-update.zip')
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+          assert sha(archive.read_bytes())=='b58ab911231bbe78e39f5f9f8a0614da779fcf8bb03f4d5018bd5f5577724ceb'
+          manifest=json.loads("{\"README.en.md\":{\"previous\":\"c059fae6eac00b557af031fffa807dc5f82c46923857765d14259cdde195bec9\",\"next\":\"28d42d34faf7fff2d15f1f90f4b2cf3e2ef4c4101f6f07cb53775f4a182c6238\"},\"README.md\":{\"previous\":\"ee0278f245beaf0ca603630003391d5b4a20bbac802769ed0b0bca34ccd92215\",\"next\":\"2669f8e8d2b8be80b4ffe5437b623ab0f342de7d6cdce3838a6cf55a1c795f1b\"},\"TESTS.md\":{\"previous\":\"c16cd254f3bb733cd4486eb8a784e92b55b4594a2e7dd8e0ab760ace108695b5\",\"next\":\"02ca5c13d4d00da161273e584cb838aadd4cefcec485fa304537f376efb21bee\"},\"exampleSite/hugo.yaml\":{\"previous\":\"201031b25b698628b962aeb02f067941c399750dd03dab32550971bd01d8561b\",\"next\":\"0badd4a3e2a3f4e9c34aa5b10f1a12972ba6fd1baca7315d51b9eb32dd11fb34\"},\"hugo.yaml\":{\"previous\":\"c89a92020f67bc5d5abdd714fddc0a2e9526f95d460d6ea6be2084f78bbc36f5\",\"next\":\"c9037cde852a085c61e95f30816e6653ce36f4144e7d174a8cccd5727b8928d5\"},\"images/screenshot.png\":{\"previous\":null,\"next\":\"31df0b445368296948171618fc6f97afce565cef8518080cd778a8b41a251213\"},\"images/tn.png\":{\"previous\":null,\"next\":\"76958c829d531bdd04df7204f14b6ad599e2680b0b917658123527e5d077eec9\"},\"layouts/_partials/footer.html\":{\"previous\":\"d46896da9452f38a2ebb5d27bb48d7c1f3fbd4b3c8791d516f5e72214b30ec69\",\"next\":\"a4ddcbc1b0a98ff06acccbf5d583538301200c4d96acbf699df892f3ded314c9\"},\"theme.toml\":{\"previous\":\"d7e07be15cf8012217a71249da70becf98948860f051f0a5a5977d0e0fa63f8c\",\"next\":\"71b6bca99b3f83f2a82098e5380b27ddce68000337e5d9ec456b07a45877745c\"}}")
+          with zipfile.ZipFile(archive) as z:
+              assert len(z.infolist())==len(manifest)
+              assert set(z.namelist())==set(manifest)
+              for entry in z.infolist():
+                  path=pathlib.Path(entry.filename)
+                  assert not path.is_absolute() and '..' not in path.parts and not entry.is_dir()
+                  assert not stat.S_ISLNK(entry.external_attr >> 16)
+                  assert not path.is_symlink() and not any(parent.is_symlink() for parent in path.parents)
+                  expected=manifest[entry.filename]
+                  assert (sha(path.read_bytes()) if path.exists() else None)==expected['previous']
+                  assert sha(z.read(entry))==expected['next']
+              for entry in z.infolist():
+                  path=pathlib.Path(entry.filename)
+                  path.parent.mkdir(parents=True,exist_ok=True)
+                  path.write_bytes(z.read(entry))
+          pathlib.Path('pine-v135-paths.txt').write_text('\n'.join(sorted(manifest))+'\n')
+          PYTHON
+      - name: Commit only approved files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          while IFS= read -r file; do git add -- "$file"; done < pine-v135-paths.txt
+          git rm -- pine-v135-update.zip
+          git diff --cached --stat
+          git commit -m 'Pine 1.3.5: copyright option and gallery metadata'
+          git push origin HEAD:main
