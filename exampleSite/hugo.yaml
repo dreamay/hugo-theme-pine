@@ -13,6 +13,9 @@ params:
     hero_eyebrow: PINE / PERSONAL BLOG
     hero_title: 记录技术，也记录生活。
     intro: 写作、整理、分享。用一套简洁主题沉淀自己的知识。
+    contacts:
+    - name: 开发者网站
+      url: https://mxsong.com/
   footer_brand: Pine Demo
   featured_categories:
   - Hugo
@@ -27,6 +30,13 @@ params:
     - Hugo
     - MIT
     - Pine
+  - name: Pine 主题开发者网站 · 松果博客
+    description: MXSONG 的个人技术博客，也是 Hexo 版 Pine 的真实演示站。
+    url: https://mxsong.com/
+    tags:
+    - Pine
+    - Hexo
+    - 个人博客
   - name: Hugo
     description: 快速静态网站生成器。
     url: https://gohugo.io/
