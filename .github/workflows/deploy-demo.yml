@@ -1,0 +1,59 @@
+name: Deploy Hugo Pine demo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hugo-pine-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'dreamay/hugo-theme-pine'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Install verified Hugo 0.173.1
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/hugo-bin"
+          curl --fail --location --retry 3 --silent --show-error https://github.com/gohugoio/hugo/releases/download/v0.173.1/hugo_0.173.1_linux-amd64.tar.gz -o "$RUNNER_TEMP/hugo.tar.gz"
+          printf '%s  %s\n' '0cc7262712d5e0da6a391c2d50d5aad54c49a7a42cb5e26c34a0ff7621eb3ab7' "$RUNNER_TEMP/hugo.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP/hugo-bin" hugo
+          echo "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
+      - name: Build independent public demo
+        working-directory: exampleSite
+        run: hugo --themesDir ../.. --baseURL https://hugo.mxsong.com/ --minify
+      - name: Verify generated public pages
+        run: |
+          test -s exampleSite/public/index.html
+          test -s exampleSite/public/projects/index.html
+          test -s exampleSite/public/pine-search.json
+          grep -q 'https://mxsong.com/' exampleSite/public/projects/index.html
+          if find exampleSite/public -type f -iname '*.md' | grep -q .; then exit 1; fi
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: exampleSite/public
+  deploy:
+    if: github.repository == 'dreamay/hugo-theme-pine'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the demo to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
