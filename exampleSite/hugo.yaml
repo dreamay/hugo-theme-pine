@@ -17,6 +17,8 @@ params:
     - name: 开发者网站
       url: https://mxsong.com/
   footer_brand: Pine Demo
+  footer_copyright: "© 2026 MXSONG"
+  footer_copyright_url: https://mxsong.com/
   featured_categories:
   - Hugo
   - 开发笔记

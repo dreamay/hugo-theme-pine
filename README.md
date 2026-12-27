@@ -2,15 +2,17 @@
 
 **演示与文档：** [Hugo 官方演示](https://hugo.mxsong.com/) · [Hexo 主站 / 开发者网站](https://mxsong.com/) · [Pine 官方文档（Hugo）](https://pine-docs.mxsong.com/hugo/)
 
-<img src="static/pine.svg" alt="Pine logo" width="72">
+<img src="https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/static/pine.svg" alt="Pine logo" width="72">
 
-**Hugo 原生主题 · 1.3.4**
+**Hugo 原生主题 · 1.3.5**
 
 Pine 的 Hugo 版本由 **MXSONG** 开发。它延续 [Hexo 版 Pine](https://github.com/dreamay/hexo-theme-pine) 的松林主视觉、清晰的博客目录及专注文档阅读布局，使用 Hugo 原生 Go 模板、Goldmark、Chroma 和静态资源重新实现生成层。不是 Hexo 主题的兼容插件，也不需要 Node.js、npm 或后端服务来构建与托管博客。
 
 [English README](README.en.md) · [主题源码](https://github.com/dreamay/hugo-theme-pine) · [Hugo 官网](https://gohugo.io/)
 
-> 这是与 Hexo Pine 1.3.4 对齐的独立 Hugo 版本。示例站点为原创演示内容，不包含作者原有博客文章、真实评论配置或凭据。
+> 这是与 Hexo Pine 1.3.5 对齐的独立 Hugo 版本。示例站点为原创演示内容，不包含作者原有博客文章、真实评论配置或凭据。
+
+![Pine for Hugo homepage](https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/images/screenshot.png)
 
 ## 功能
 
@@ -115,6 +117,8 @@ params:
       - name: GitHub
         url: https://github.com/yourname
   footer_brand: "Your Name · 我的博客"
+  footer_copyright: ""
+  footer_copyright_url: ""
   main_sections: [blog, posts]
   blog_path: blog
   group_order: [Hugo, 开发笔记]
@@ -207,3 +211,6 @@ hugo --minify
 ## 开源
 
 MIT License，Copyright (c) 2026 [MXSONG](https://mxsong.com/)。继承 Pine 原主题的 MIT 设计、SVG、CSS 和浏览器交互代码，以 Hugo Go 模板重新实现生成层。作者原博客内容不属于主题许可证授权范围。
+
+
+**可选页脚版权：** 在站点配置 `params.footer_copyright` 填写自己的版权文本，可选 `params.footer_copyright_url`（HTTP(S) 链接）。两者默认关闭；链接为空或无效时仅显示文本。

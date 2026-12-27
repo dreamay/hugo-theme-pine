@@ -47,6 +47,8 @@ params:
     hero_title: ''
     intro: ''
   footer_brand: ''
+  footer_copyright: ''
+  footer_copyright_url: ''
   group_order: []
   article_order: []
   article_tags: true
@@ -92,3 +94,8 @@ params:
   - posts
   blog_path: blog
   description: ''
+
+module:
+  hugoVersion:
+    extended: false
+    min: "0.158.0"

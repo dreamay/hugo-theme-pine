@@ -3,10 +3,16 @@ license = "MIT"
 licenselink = "https://github.com/dreamay/hugo-theme-pine/blob/main/LICENSE"
 description = "A native Hugo edition of Pine, a clean documentation-style personal blog theme."
 homepage = "https://github.com/dreamay/hugo-theme-pine"
+demosite = "https://hugo.mxsong.com/"
 tags = ["blog", "personal", "documentation", "responsive", "dark", "search"]
 features = ["full text search", "dark mode", "categories and tags", "Giscus", "multilingual"]
 min_version = "0.158.0"
-version = "1.3.4"
+version = "1.3.5"
 [author]
   name = "MXSONG"
   homepage = "https://mxsong.com/"
+
+[original]
+  author = "MXSONG"
+  homepage = "https://mxsong.com/"
+  repo = "https://github.com/dreamay/hexo-theme-pine"

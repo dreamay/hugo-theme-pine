@@ -2,13 +2,15 @@
 
 **Demos and documentation:** [Hugo demo](https://hugo.mxsong.com/) · [Hexo demo / developer website](https://mxsong.com/) · [Pine documentation (Hugo)](https://pine-docs.mxsong.com/en/hugo/)
 
-<img src="static/pine.svg" alt="Pine logo" width="72">
+<img src="https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/static/pine.svg" alt="Pine logo" width="72">
 
-**Hugo-native theme · 1.3.4**
+**Hugo-native theme · 1.3.5**
 
 Pine for Hugo is a separate native Hugo edition of [Pine for Hexo](https://github.com/dreamay/hexo-theme-pine), developed by **MXSONG**. It preserves the original forest hero, compact personal home page, organized article directory and focused reading layout while rebuilding the generation layer with Hugo Go templates, Goldmark and Chroma. No Node.js, npm or backend service is needed to build or host the theme.
 
 [简体中文说明](README.md) · [Theme repository](https://github.com/dreamay/hugo-theme-pine) · [Hugo](https://gohugo.io/)
+
+![Pine for Hugo homepage](https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/images/screenshot.png)
 
 ## Features
 
@@ -88,6 +90,8 @@ params:
       - name: GitHub
         url: https://github.com/yourname
   footer_brand: Your Name
+  footer_copyright: ""
+  footer_copyright_url: ""
   color_mode: true
   back_to_top: true
   search_full_text: true
@@ -139,6 +143,9 @@ Configure your own Giscus repository and IDs from [giscus.app](https://giscus.ap
 
 Run `hugo --minify` and publish only `public/` to GitHub Pages or your preferred static hosting provider. Configure your actual `baseURL`, including any path prefix and trailing slash. The Hugo project, Markdown source and credentials are not required in the published site.
 
-This edition starts at 1.3.4 to align with Pine for Hexo. Releases are maintained independently. The Hexo theme and any existing Hexo sites remain independent.
+This edition is aligned with Pine for Hexo 1.3.5. Releases are maintained independently. The Hexo theme and any existing Hexo sites remain independent.
 
 MIT License · Copyright (c) 2026 [MXSONG](https://mxsong.com/). The original Pine design, SVGs, CSS and browser logic are reused under the MIT license and the Hugo generator is implemented independently. The author's blog content is not included.
+
+
+**Optional footer copyright:** Set `params.footer_copyright` to your own text and optionally `params.footer_copyright_url` to an HTTP(S) link. Both default to empty; without a valid URL the copyright is plain text.
