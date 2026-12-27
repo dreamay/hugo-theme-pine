@@ -47,6 +47,7 @@ params:
   - name: 松果博客
     description: Pine 主题开发者 MXSONG 的个人博客与 Hexo 演示站。
     url: https://mxsong.com/
+    icon: /pine.svg
   - name: Hugo 社区
     description: 发现 Hugo 相关讨论与经验。
     url: https://discourse.gohugo.io/
