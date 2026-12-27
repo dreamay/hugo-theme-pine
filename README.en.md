@@ -1,5 +1,7 @@
 # Pine for Hugo 🌲
 
+**Demos and documentation:** [Hugo demo](https://hugo.mxsong.com/) · [Hexo demo / developer website](https://mxsong.com/) · [Pine documentation (Hugo)](https://pine-docs.mxsong.com/en/hugo/)
+
 <img src="static/pine.svg" alt="Pine logo" width="72">
 
 **Hugo-native theme · 1.0.0**
@@ -139,4 +141,4 @@ Run `hugo --minify` and publish only `public/` to GitHub Pages or your preferred
 
 This edition has its own release lifecycle starting at 1.0.0. The Hexo theme and any existing Hexo sites remain independent.
 
-MIT License · Copyright (c) 2026 MXSONG. The original Pine design, SVGs, CSS and browser logic are reused under the MIT license and the Hugo generator is implemented independently. The author's blog content is not included.
+MIT License · Copyright (c) 2026 [MXSONG](https://mxsong.com/). The original Pine design, SVGs, CSS and browser logic are reused under the MIT license and the Hugo generator is implemented independently. The author's blog content is not included.

@@ -1,5 +1,7 @@
 # Pine for Hugo 🌲
 
+**演示与文档：** [Hugo 官方演示](https://hugo.mxsong.com/) · [Hexo 主站 / 开发者网站](https://mxsong.com/) · [Pine 官方文档（Hugo）](https://pine-docs.mxsong.com/hugo/)
+
 <img src="static/pine.svg" alt="Pine logo" width="72">
 
 **Hugo 原生主题 · 1.0.0**
@@ -204,4 +206,4 @@ hugo --minify
 
 ## 开源
 
-MIT License，Copyright (c) 2026 MXSONG。继承 Pine 原主题的 MIT 设计、SVG、CSS 和浏览器交互代码，以 Hugo Go 模板重新实现生成层。作者原博客内容不属于主题许可证授权范围。
+MIT License，Copyright (c) 2026 [MXSONG](https://mxsong.com/)。继承 Pine 原主题的 MIT 设计、SVG、CSS 和浏览器交互代码，以 Hugo Go 模板重新实现生成层。作者原博客内容不属于主题许可证授权范围。
