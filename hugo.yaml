@@ -28,8 +28,8 @@ markup:
           - - \(
             - \)
   tableOfContents:
-    startLevel: 2
-    endLevel: 4
+    startLevel: 1
+    endLevel: 6
     ordered: false
 params:
   profile:

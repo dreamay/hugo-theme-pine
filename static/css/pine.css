@@ -200,3 +200,6 @@ header .themebadge:focus-visible,.text .sitefooter a:focus-visible{outline:2px s
 .toc #TableOfContents ul{list-style:none;margin:0;padding:0}
 .toc #TableOfContents ul ul a{padding-left:22px}
 .toc #TableOfContents ul ul ul a{padding-left:32px}
+
+/* Native Hugo TOC may be deeper than the article outline defaults. */
+.toc #TableOfContents ul ul ul ul a,.toc #TableOfContents ul ul ul ul ul a{padding-left:32px}

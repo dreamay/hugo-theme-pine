@@ -213,3 +213,6 @@ if(mermaidSrc)import(mermaidSrc).then(async({default:mermaid})=>{
 }).catch(error=>console.warn('Pine: Mermaid unavailable',error));
 
 })();
+
+// Preserve the initial avatar when an optional friend icon fails.
+document.querySelectorAll(".friend-icon img").forEach(img=>{const fallback=()=>{img.hidden=true};img.addEventListener("error",fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback()});

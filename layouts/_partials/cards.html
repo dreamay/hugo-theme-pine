@@ -5,4 +5,4 @@
 {{ if eq $kind "links" }}</div>{{ end }}
 {{ if and (eq $kind "projects") .tags }}<div class="project-tags">{{ range .tags }}<span class="chip">{{ . }}</span>{{ end }}</div>{{ end }}
 {{ if $linked }}<span class="arrow">{{ if eq $kind "projects" }}{{ i18n "view_projects" }}{{ else }}{{ i18n "visit" }}{{ end }} ↗</span></a>{{ else }}</div>{{ end }}
-{{ end }}</div>{{ else }}<p>{{ i18n "empty" }}</p>{{ end }}
+{{ end }}</div>{{ else }}<p>{{ if eq $kind "projects" }}{{ i18n "no_projects" }}{{ else if eq $kind "links" }}{{ i18n "no_friends" }}{{ else }}{{ i18n "empty" }}{{ end }}</p>{{ end }}
