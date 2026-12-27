@@ -1,0 +1,1 @@
+{{- $key := .key -}}{{- if eq (int .count) 1 }}{{ $key = printf "%s_one" $key }}{{ end -}}{{- $text := i18n $key -}}{{- return (printf "%d%s" (int .count) $text) -}}

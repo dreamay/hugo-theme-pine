@@ -1,0 +1,11 @@
+{{- $profile := .Site.Params.profile | default (dict) -}}
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ .Title | default .Site.Title }}{{ if not .IsHome }} · {{ .Site.Title }}{{ end }}</title>
+<link rel="icon" type="image/svg+xml" href="{{ partial "asset-url.html" ($profile.favicon | default "pine.svg") }}">
+<meta name="robots" content="{{ if or .Site.Params.noindex .Params.noindex }}noindex,follow{{ else }}index,follow{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="description" content="{{ .Description | default (.Summary | plainify) | default .Site.Params.description | default $profile.intro | default .Site.Title | plainify | truncate 160 }}">
+{{ if ne .Site.Params.color_mode false }}<script>try{if(localStorage.getItem("pine-color-scheme")==="dark")document.documentElement.dataset.pineTheme="dark"}catch{}</script>{{ end }}
+<link rel="stylesheet" href="{{ "css/pine.css" | relURL }}">
+
+{{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}

@@ -1,0 +1,2 @@
+{{ define "heading" }}{{ i18n "friends" }}{{ end }}
+{{ define "main" }}<div class="feature-intro"><h1>{{ i18n "links_resources" }}</h1><p>{{ i18n "links_intro" }}</p></div>{{ .Content }}<div class="sectionhead"><h2>{{ i18n "personal_links" }}</h2></div>{{ partial "cards.html" (dict "kind" "links" "items" .Site.Params.friends) }}<div class="sectionhead"><h2>{{ i18n "resources" }}</h2></div>{{ partial "cards.html" (dict "kind" "resources" "items" .Site.Params.resources) }}{{ partial "footer.html" . }}{{ end }}

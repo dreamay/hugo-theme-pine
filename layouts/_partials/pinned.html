@@ -1,0 +1,13 @@
+{{- $posts := partial "posts.html" . -}}
+{{- $pinned := slice -}}{{- $used := slice -}}{{- $priority := slice -}}
+{{- range .Site.Params.pinned_articles }}
+  {{- $key := . -}}{{ range $posts }}{{ if and (or (eq .Slug $key) (eq .File.ContentBaseName $key)) (not (in $used .RelPermalink)) }}{{ $pinned = $pinned | append . }}{{ $used = $used | append .RelPermalink }}{{ end }}{{ end -}}
+{{- end -}}
+{{- range $posts -}}
+  {{- with .Params.pin -}}{{ end -}}
+  {{- $rank := 0 -}}{{- $pin := printf "%v" .Params.pin -}}
+  {{- if eq $pin "true" }}{{ $rank = 1 }}{{ else if findRE "^[0-9]+$" $pin }}{{ $rank = int $pin }}{{ end -}}
+  {{- if and (gt $rank 0) (not (in $used .RelPermalink)) }}{{ $priority = $priority | append (dict "post" . "rank" $rank) }}{{ end -}}
+{{- end -}}
+{{- range sort $priority "rank" "desc" }}{{ $pinned = $pinned | append .post }}{{ end -}}
+{{- return (first (.Site.Params.pinned_limit | default 6) $pinned) -}}

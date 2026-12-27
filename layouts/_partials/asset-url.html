@@ -1,0 +1,1 @@
+{{- $url := "" -}}{{- if . -}}{{- if findRE "^https?://" . }}{{ $url = . }}{{ else }}{{ $url = (strings.TrimPrefix "/" .) | relURL }}{{ end -}}{{- end -}}{{- return $url -}}

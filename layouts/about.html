@@ -1,0 +1,4 @@
+{{ define "heading" }}{{ i18n "about" }}{{ end }}
+{{ define "main" }}<div class="feature-intro"><h1>{{ .Site.Params.about_title | default (i18n "about") }}</h1><p>{{ .Site.Params.about_intro | default .Site.Params.profile.tagline | default (i18n "tagline") }}</p></div>
+{{ if .Site.Params.about_custom_layout }}{{ .Content }}{{ else }}<div class="feature-card">{{ .Content }}</div>{{ end }}
+{{ if .Site.Params.guestbook.enable }}{{ partial "comments.html" (dict "page" . "guestbook" true) }}{{ end }}{{ partial "footer.html" . }}{{ end }}

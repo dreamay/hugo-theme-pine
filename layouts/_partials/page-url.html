@@ -1,0 +1,3 @@
+{{- $url := .path | relLangURL -}}
+{{- with .page.Site.GetPage (printf "/%s" (.path | strings.TrimSuffix "/")) -}}{{ $url = .RelPermalink }}{{ end -}}
+{{- return $url -}}

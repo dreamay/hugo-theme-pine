@@ -1,0 +1,6 @@
+{{- $lang := .Type | default "text" -}}
+{{- if eq $lang "mermaid" -}}
+<figure class="highlight{{ if .Page.Site.Params.markdown.mermaid }} pine-diagram{{ else }} text{{ end }}"><pre><code>{{ .Inner }}</code></pre></figure>
+{{- else -}}
+<figure class="highlight {{ $lang | anchorize }}">{{- $result := transform.HighlightCodeBlock . (dict "noClasses" false "lineNos" false) -}}{{ $result.Wrapped }}</figure>
+{{- end -}}

@@ -1,0 +1,6 @@
+{{ define "heading" }}{{ i18n "article_archive" }}{{ end }}
+{{ define "meta" }}{{ partial "count.html" (dict "key" "archive_order" "count" (len (partial "posts.html" .))) }}{{ end }}
+{{ define "main" }}{{ $posts := partial "posts.html" . }}{{ $pins := partial "pinned.html" . }}
+{{ if $pins }}<section class="archive-pins"><h2 id="archive-pinned">{{ i18n "pinned_articles" }} · {{ partial "count.html" (dict "key" "count" "count" (len $pins)) }}</h2>{{ range $pins }}<div class="archive-row"><time>{{ .Date.Format "01-02" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>{{ end }}</section>{{ end }}
+{{ range $posts.GroupByDate "2006" }}{{ $rows := slice }}{{ range .Pages }}{{ if not (in $pins .) }}{{ $rows = $rows | append . }}{{ end }}{{ end }}{{ if $rows }}<h2 id="year-{{ .Key }}">{{ .Key }}{{ i18n "year_separator" }}{{ partial "count.html" (dict "key" "count" "count" (len $rows)) }}</h2>{{ range $rows }}<div class="archive-row"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>{{ end }}{{ end }}{{ end }}{{ end }}
+{{ define "toc" }}{{ range (partial "posts.html" .).GroupByDate "2006" }}<a href="#year-{{ .Key }}">{{ .Key }}{{ i18n "year_suffix" }}</a>{{ end }}{{ end }}

@@ -1,0 +1,5 @@
+{{ define "heading" }}{{ i18n "blog_overview" }}{{ end }}
+{{ define "meta" }}<strong>{{ len (partial "posts.html" .) }}</strong>{{ i18n "by_category" }}{{ if ne .Site.Params.tag_pages false }} · <a class="tag-browse" href="{{ partial "page-url.html" (dict "page" . "path" "tags") }}">{{ i18n "all_tags" }} ({{ len (partial "tags.html" .) }})</a>{{ end }}{{ end }}
+{{ define "main" }}
+{{ range partial "groups.html" . }}<details class="overview-folder" id="topic-{{ .name | anchorize }}" open><summary>{{ .name }}</summary>{{ range .posts }}<div class="overview-row"><a href="{{ .RelPermalink }}">{{ .Title }}</a><i aria-hidden="true"></i><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></div>{{ end }}</details>{{ else }}<p>{{ i18n "no_posts" }}</p>{{ end }}
+{{ end }}

@@ -1,0 +1,14 @@
+{{- $posts := partial "posts.html" . -}}
+{{- $names := slice -}}
+{{- range .Site.Params.group_order }}{{ if not (in $names .) }}{{ $names = $names | append . }}{{ end }}{{ end -}}
+{{- range $posts -}}{{- $name := partial "group-name.html" . -}}{{ if not (in $names $name) }}{{ $names = $names | append $name }}{{ end }}{{- end -}}
+{{- $groups := slice -}}
+{{- $order := .Site.Params.article_order | default slice -}}
+{{- range $names -}}
+  {{- $name := . -}}{{- $all := slice -}}{{- $rows := slice -}}{{- $used := slice -}}
+  {{- range $posts }}{{ if eq (partial "group-name.html" .) $name }}{{ $all = $all | append . }}{{ end }}{{ end -}}
+  {{- range $order -}}{{ $key := . }}{{ range $all }}{{ if and (or (eq .Slug $key) (eq .File.ContentBaseName $key)) (not (in $used .RelPermalink)) }}{{ $rows = $rows | append . }}{{ $used = $used | append .RelPermalink }}{{ end }}{{ end -}}{{- end -}}
+  {{- range $all }}{{ if not (in $used .RelPermalink) }}{{ $rows = $rows | append . }}{{ end }}{{ end -}}
+  {{- if $rows }}{{ $groups = $groups | append (dict "name" $name "posts" $rows) }}{{ end -}}
+{{- end -}}
+{{- return $groups -}}

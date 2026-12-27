@@ -1,0 +1,8 @@
+{{- $kind := .Kind -}}
+{{- if .IsHome }}{{ $kind = "home" }}
+{{- else if in (slice "projects" "links" "archive" "about") .Layout }}{{ $kind = .Layout }}
+{{- else if and .IsPage (in (.Site.Params.main_sections | default (slice "blog" "posts")) .Section) }}{{ $kind = "post" }}
+{{- else if eq .Kind "section" }}{{ $kind = "blog" }}
+{{- else if in (slice "taxonomy" "term") .Kind }}{{ $kind = "tags" }}
+{{- else if eq .Kind "404" }}{{ $kind = "404" }}{{ end -}}
+{{- return $kind -}}

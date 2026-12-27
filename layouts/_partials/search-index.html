@@ -1,0 +1,17 @@
+{{- $records := slice -}}
+{{- if ne .Site.Params.search_full_text false -}}
+{{- range partial "posts.html" . -}}
+ {{- if and (not .Draft) (ne .Params.search false) (ne .Params.noindex true) (ne .Params.hidden true) -}}
+  {{- $body := .Content -}}
+  {{- range (slice "script" "style" "template" "noscript") }}{{ $body = replaceRE (printf "(?is)<%s\\b[^>]*>.*?</%s\\s*>" . .) "" $body }}{{ end -}}
+  {{- $body = replaceRE "(?is)<!--.*?-->" "" $body -}}
+  {{- $body = replaceRE "(?is)</?(?:p|div|h[1-6]|br|li|pre|figure|blockquote|td|th|tr|ul|ol|section|table)\\b[^>]*>" " " $body -}}
+  {{- $text := $body | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace -}}
+  {{- $records = $records | append (dict "url" .RelPermalink "title" .Title "group" (partial "group-name.html" .) "text" $text) -}}
+ {{- end -}}
+{{- end -}}
+{{- end -}}
+{{- $path := "pine-search.json" -}}
+{{- if gt (len hugo.Sites) 1 -}}{{- $path = printf "pine-search-%s.json" .Site.Language.Lang -}}{{- end -}}
+{{- $resource := resources.FromString $path ($records | jsonify) -}}
+{{- return $resource.RelPermalink -}}

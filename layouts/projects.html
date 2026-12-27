@@ -1,0 +1,6 @@
+{{ define "heading" }}{{ i18n "projects" }}{{ end }}
+{{ define "main" }}<div class="feature-intro"><h1>{{ .Site.Params.projects_title | default (i18n "projects") }}</h1><p>{{ .Site.Params.projects_intro | default (i18n "projects_intro") }}</p></div>{{ .Content }}
+{{ partial "cards.html" (dict "kind" "projects" "items" .Site.Params.projects) }}
+{{- $groups := partial "groups.html" . -}}{{- $blog := partial "page-url.html" (dict "page" . "path" (.Site.Params.blog_path | default "blog")) -}}
+{{ if .Site.Params.project_categories }}<div class="sectionhead"><h2>{{ i18n "topic" }}</h2></div><div class="page-grid">{{ range .Site.Params.project_categories }}{{ $name := . }}{{ range $groups }}{{ if eq .name $name }}<a class="feature-card" href="{{ $blog }}#topic-{{ .name | anchorize }}"><b>{{ .name }}{{ i18n "topic_suffix" }}</b><p>{{ len .posts }}{{ i18n "series_intro" }}</p><span class="arrow">{{ i18n "browse_topic" }}</span></a>{{ end }}{{ end }}{{ end }}</div>{{ end }}
+{{ partial "footer.html" . }}{{ end }}

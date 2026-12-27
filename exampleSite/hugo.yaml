@@ -1,0 +1,71 @@
+baseURL: https://example.org/
+title: Pine · 示例博客
+theme: hugo-theme-pine
+defaultContentLanguage: zh-cn
+locale: zh-CN
+params:
+  description: 用 Pine 记录技术与生活。
+  profile:
+    enable: true
+    name: Pine Demo
+    bio: 独立的 Hugo 博客主题示例。
+    tagline: 技术与生活
+    hero_eyebrow: PINE / PERSONAL BLOG
+    hero_title: 记录技术，也记录生活。
+    intro: 写作、整理、分享。用一套简洁主题沉淀自己的知识。
+  footer_brand: Pine Demo
+  featured_categories:
+  - Hugo
+  - 开发笔记
+  projects_title: 项目
+  projects_intro: 开源作品与示例项目。
+  projects:
+  - name: Pine for Hugo
+    description: 原生 Go 模板构建的文档式博客主题。
+    url: https://github.com/dreamay/hugo-theme-pine
+    tags:
+    - Hugo
+    - MIT
+    - Pine
+  - name: Hugo
+    description: 快速静态网站生成器。
+    url: https://gohugo.io/
+    tags:
+    - Go
+    - 静态站点
+  friends:
+  - name: Hugo 社区
+    description: 发现 Hugo 相关讨论与经验。
+    url: https://discourse.gohugo.io/
+enableRobotsTXT: true
+taxonomies:
+  category: categories
+  tag: tags
+markup:
+  highlight:
+    noClasses: false
+    lineNos: false
+    guessSyntax: false
+  goldmark:
+    renderer:
+      unsafe: false
+    extensions:
+      footnote: true
+      table: true
+      taskList: true
+      strikethrough: true
+      passthrough:
+        enable: false
+        delimiters:
+          block:
+          - - \[
+            - \]
+          - - $$
+            - $$
+          inline:
+          - - \(
+            - \)
+  tableOfContents:
+    startLevel: 2
+    endLevel: 4
+    ordered: false

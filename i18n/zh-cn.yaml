@@ -1,0 +1,226 @@
+home:
+  other: 主页
+blog:
+  other: 博客
+tags:
+  other: 标签
+projects:
+  other: 项目
+archive:
+  other: 归档
+friends:
+  other: 友链
+about:
+  other: 关于
+article:
+  other: 文章
+page:
+  other: 页面
+toc:
+  other: 本文目录
+open_directory:
+  other: 展开目录
+directory:
+  other: 博客目录
+toggle_groups:
+  other: 展开或折叠全部分类
+expand_all:
+  other: 全部展开
+collapse_all:
+  other: 全部折叠
+notes:
+  other: ' 篇笔记 · 按主题组织'
+search:
+  other: 搜索标题、正文和代码
+search_titles:
+  other: 搜索文章标题
+search_loading:
+  other: 正在加载全文搜索…
+search_results:
+  other: 搜索结果
+search_empty:
+  other: 未找到相关文章。
+search_fallback:
+  other: 全文搜索暂不可用，已显示标题匹配结果。
+guestbook:
+  other: 留言板
+guestbook_note:
+  other: 欢迎留言，使用 GitHub 登录后即可发表。
+dark_mode:
+  other: 深色模式
+switch_to_dark:
+  other: 切换到深色模式
+switch_to_light:
+  other: 切换到浅色模式
+blog_home:
+  other: 博客首页
+tagline:
+  other: 记录技术与生活
+untitled:
+  other: 未命名文章
+uncategorized:
+  other: 未分类
+redirect:
+  other: 前往对应页面
+blog_overview:
+  other: 博客概览
+no_posts:
+  other: 暂无文章。
+by_category:
+  other: ' 篇文章 · 按分类展开'
+all_tags:
+  other: 全部标签
+return_overview:
+  other: ← 返回博客概览
+no_tags:
+  other: 暂无标签。在文章的 tags 中填写标签后会自动展示。
+article_tags:
+  other: 文章标签
+tag_count:
+  other: ' 个标签 · '
+tagged_count:
+  other: ' 篇已标记文章'
+related_count:
+  other: ' 篇相关文章'
+topic:
+  other: 技术专题
+note_count:
+  other: ' 篇笔记'
+pinned:
+  other: 置顶
+pinned_articles:
+  other: 置顶文章
+read_more:
+  other: 阅读全文 →
+hero_title:
+  other: 记录技术，也记录生活。
+hero_intro:
+  other: 记录、整理与分享。
+browse_all:
+  other: 浏览全部文章 →
+view_projects:
+  other: 查看项目
+post_count:
+  other: ' 篇文章'
+category_count:
+  other: ' 个分类'
+profile:
+  other: 个人简介
+avatar:
+  other: 作者头像
+about_me:
+  other: 关于我 →
+all_categories:
+  other: 全部分类 →
+recent:
+  other: 最近更新
+article_archive:
+  other: 文章归档
+count:
+  other: ' 篇'
+year_suffix:
+  other: ' 年'
+archive_order:
+  other: ' 篇文章 · 置顶优先，其余按时间排序'
+empty:
+  other: 暂未添加。
+visit:
+  other: 访问
+topic_suffix:
+  other: ' 技术专题'
+series_intro:
+  other: ' 篇已有笔记，整理相关实践、排查与使用经验。'
+browse_topic:
+  other: 浏览专题 →
+projects_intro:
+  other: 记录你的项目与作品。
+no_projects:
+  other: 暂未添加项目。
+links_resources:
+  other: 友链与资源
+links_intro:
+  other: 值得反复访问的个人博客与技术资源。
+personal_links:
+  other: 个人友链
+no_friends:
+  other: 暂未添加个人友链。
+resources:
+  other: 技术资源
+page_views:
+  other: 页面访问量
+views:
+  other: 阅读量
+counting:
+  other: 统计中…
+published:
+  other: 发布于
+share:
+  other: 分享文章
+copy_link:
+  other: 复制链接
+comments:
+  other: 评论
+comment_note:
+  other: 使用 GitHub 登录后可发表留言。
+not_found:
+  other: 页面未找到
+page_missing:
+  other: 该页面不存在。
+back_to_top:
+  other: 回到顶部
+back_blog:
+  other: 返回博客
+copy_code:
+  other: 复制代码
+copied:
+  other: 已复制
+copy_manual:
+  other: 请手动选择复制
+link_copied:
+  other: 链接已复制
+copy_address:
+  other: 请复制地址栏链接
+unavailable:
+  other: 暂不可用
+diagram_source:
+  other: 查看图表源码
+powered_by:
+  other: Powered by Hugo · Theme Pine
+theme_badge:
+  other: Pine Theme
+author:
+  other: Author
+pinned_articles_jump:
+  other: 置顶文章 ↓
+archive_jump:
+  other: 文章归档 →
+back_blog_jump:
+  other: 返回博客 →
+year_separator:
+  other: ' 年 · '
+published_prefix:
+  other: '发布于 '
+notes_one:
+  other: ' 篇笔记 · 按主题组织'
+by_category_one:
+  other: ' 篇文章 · 按分类展开'
+tag_count_one:
+  other: ' 个标签 · '
+tagged_count_one:
+  other: ' 篇已标记文章'
+related_count_one:
+  other: ' 篇相关文章'
+note_count_one:
+  other: ' 篇笔记'
+post_count_one:
+  other: ' 篇文章'
+category_count_one:
+  other: ' 个分类'
+count_one:
+  other: ' 篇'
+archive_order_one:
+  other: ' 篇文章 · 置顶优先，其余按时间排序'
+series_intro_one:
+  other: ' 篇已有笔记，整理相关实践、排查与使用经验。'
+hugo_desc:
+  other: 静态网站生成器

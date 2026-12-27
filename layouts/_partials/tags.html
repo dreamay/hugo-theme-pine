@@ -1,0 +1,5 @@
+{{- $list := slice -}}{{- $excluded := .Site.Params.tag_exclude | default slice -}}
+{{- range .Site.Taxonomies.tags.ByCount -}}
+  {{- if not (or (in $excluded .Name) (in $excluded .Page.Title)) }}{{ $list = $list | append . }}{{ end -}}
+{{- end -}}
+{{- return $list -}}

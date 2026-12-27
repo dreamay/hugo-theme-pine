@@ -1,0 +1,6 @@
+{{- $cfg := .page.Site.Params.comments -}}
+{{- if and $cfg.enable $cfg.repo $cfg.repo_id $cfg.category_id -}}
+{{- $guest := .guestbook -}}{{- $lang := "en" -}}{{ if eq .page.Site.Language.Lang "zh-cn" }}{{ $lang = "zh-CN" }}{{ else if eq .page.Site.Language.Lang "zh-tw" }}{{ $lang = "zh-TW" }}{{ end -}}
+{{- $term := printf "pine:%s" (strings.TrimPrefix "/" .page.Path) -}}{{ if $guest }}{{ $term = "pine-guestbook:about" }}{{ end -}}
+<section class="comments-panel{{ if $guest }} guestbook-panel{{ end }}"{{ if $guest }} id="guestbook"{{ end }}><h2>{{ if $guest }}{{ i18n "guestbook" }}{{ else }}{{ i18n "comments" }}{{ end }}</h2><p class="comments-note">{{ if $guest }}{{ i18n "guestbook_note" }}{{ else }}{{ i18n "comment_note" }}{{ end }}</p><div class="giscus"></div><script src="https://giscus.app/client.js" data-repo="{{ $cfg.repo }}" data-repo-id="{{ $cfg.repo_id }}" data-category="{{ $cfg.category | default "Announcements" }}" data-category-id="{{ $cfg.category_id }}" data-mapping="specific" data-term="{{ $term }}" data-strict="1" data-reactions-enabled="1" data-input-position="top" data-theme="light" data-lang="{{ $lang }}" data-loading="lazy" crossorigin="anonymous" async></script></section>
+{{- end -}}

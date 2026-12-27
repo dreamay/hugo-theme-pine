@@ -1,0 +1,8 @@
+{{- $kind := .kind -}}{{- $items := .items -}}
+{{ if $items }}<div class="page-grid {{ $kind }}-grid">{{ range $items }}{{ $item := . }}{{ $linked := and .url (findRE "^https?://" .url) }}{{ if $linked }}<a class="feature-card{{ if eq $kind "links" }} friend-card{{ end }}" href="{{ .url }}" rel="noopener noreferrer">{{ else }}<div class="feature-card">{{ end }}
+{{ if eq $kind "links" }}<span class="friend-icon" aria-hidden="true">{{ substr .name 0 1 }}{{ with .icon }}<img src="{{ partial "asset-url.html" . }}" alt="" loading="lazy" referrerpolicy="no-referrer">{{ end }}</span><div class="friend-content">{{ end }}
+{{ if eq $kind "projects" }}<h2>{{ .name }}</h2>{{ else }}<b>{{ .name }}</b>{{ end }}<p>{{ if and (eq .name "Hugo") (not .description) }}{{ i18n "hugo_desc" }}{{ else }}{{ .description }}{{ end }}</p>
+{{ if eq $kind "links" }}</div>{{ end }}
+{{ if and (eq $kind "projects") .tags }}<div class="project-tags">{{ range .tags }}<span class="chip">{{ . }}</span>{{ end }}</div>{{ end }}
+{{ if $linked }}<span class="arrow">{{ if eq $kind "projects" }}{{ i18n "view_projects" }}{{ else }}{{ i18n "visit" }}{{ end }} ↗</span></a>{{ else }}</div>{{ end }}
+{{ end }}</div>{{ else }}<p>{{ i18n "empty" }}</p>{{ end }}

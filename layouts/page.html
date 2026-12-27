@@ -1,0 +1,15 @@
+{{ define "meta" }}
+{{ if eq (partial "kind.html" .) "post" }}{{ .Site.Params.profile.name | default (i18n "author") }} · {{ .Date.Format "2006-01-02" }}
+{{ if ne .Site.Params.article_tags false }}<div class="article-tags" aria-label="{{ i18n "article_tags" }}">{{ $excluded := .Site.Params.tag_exclude | default slice }}{{ $enabled := ne .Site.Params.tag_pages false }}{{ range .GetTerms "tags" }}{{ if not (in $excluded .Title) }}{{ if $enabled }}<a class="pine-tag-link" href="{{ .RelPermalink }}" rel="tag"><span># {{ .Title }}</span></a>{{ else }}<span># {{ .Title }}</span>{{ end }}{{ end }}{{ end }}</div>{{ end }}
+{{ end }}
+{{ end }}
+{{ define "main" }}
+{{ if eq (partial "kind.html" .) "post" }}
+{{- $page := . -}}{{ with .Params.photos }}<div class="post-gallery">{{ range . }}<img src="{{ partial "asset-url.html" . }}" alt="" loading="lazy">{{ end }}</div>{{ end }}
+{{ .Content }}
+<div class="article-meta-bottom"><div class="metrics"><span>{{ i18n "published_prefix" }}{{ .Date.Format "2006-01-02" }}</span>{{ if .Site.Params.pageview.enable }}<span title="{{ i18n "page_views" }}">{{ i18n "views" }} <span id="busuanzi_value_page_pv">{{ i18n "counting" }}</span></span>{{ end }}</div><div class="meta-actions"><button class="share-button" type="button" data-url="{{ .Permalink }}">{{ i18n "share" }}</button><button class="copy-link" type="button" data-url="{{ .Permalink }}">{{ i18n "copy_link" }}</button></div></div>
+<div class="foot">{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}{{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</div>
+{{ if ne .Params.comments false }}{{ partial "comments.html" (dict "page" . "guestbook" false) }}{{ end }}
+{{ else }}{{ .Content }}{{ end }}{{ partial "footer.html" . }}
+{{ end }}
+{{ define "toc" }}{{ .TableOfContents }}{{ end }}

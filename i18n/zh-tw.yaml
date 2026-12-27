@@ -1,0 +1,226 @@
+home:
+  other: 首頁
+blog:
+  other: 部落格
+tags:
+  other: 標籤
+projects:
+  other: 專案
+archive:
+  other: 歸檔
+friends:
+  other: 友站連結
+about:
+  other: 關於
+article:
+  other: 文章
+page:
+  other: 頁面
+toc:
+  other: 本文目錄
+open_directory:
+  other: 展開目錄
+directory:
+  other: 部落格目錄
+toggle_groups:
+  other: 展開或收合所有分類
+expand_all:
+  other: 全部展開
+collapse_all:
+  other: 全部收合
+notes:
+  other: ' 篇筆記 · 按主題整理'
+search:
+  other: 搜尋標題、正文和程式碼
+search_titles:
+  other: 搜尋文章標題
+search_loading:
+  other: 正在載入全文搜尋…
+search_results:
+  other: 搜尋結果
+search_empty:
+  other: 未找到相關文章。
+search_fallback:
+  other: 全文搜尋暫不可用，已顯示標題相符的結果。
+guestbook:
+  other: 留言板
+guestbook_note:
+  other: 歡迎留言，使用 GitHub 登入後即可發表。
+dark_mode:
+  other: 深色模式
+switch_to_dark:
+  other: 切換到深色模式
+switch_to_light:
+  other: 切換到淺色模式
+blog_home:
+  other: 部落格首頁
+tagline:
+  other: 記錄技術與生活
+untitled:
+  other: 未命名文章
+uncategorized:
+  other: 未分類
+redirect:
+  other: 前往對應頁面
+blog_overview:
+  other: 部落格總覽
+no_posts:
+  other: 暫無文章。
+by_category:
+  other: ' 篇文章 · 按分類展開'
+all_tags:
+  other: 所有標籤
+return_overview:
+  other: ← 返回部落格總覽
+no_tags:
+  other: 暫無標籤。在文章的 tags 中填寫標籤後會自動顯示。
+article_tags:
+  other: 文章標籤
+tag_count:
+  other: ' 個標籤 · '
+tagged_count:
+  other: ' 篇已標記文章'
+related_count:
+  other: ' 篇相關文章'
+topic:
+  other: 技術專題
+note_count:
+  other: ' 篇筆記'
+pinned:
+  other: 置頂
+pinned_articles:
+  other: 置頂文章
+read_more:
+  other: 閱讀全文 →
+hero_title:
+  other: 記錄技術，也記錄生活。
+hero_intro:
+  other: 記錄、整理與分享。
+browse_all:
+  other: 瀏覽所有文章 →
+view_projects:
+  other: 查看專案
+post_count:
+  other: ' 篇文章'
+category_count:
+  other: ' 個分類'
+profile:
+  other: 個人簡介
+avatar:
+  other: 作者頭像
+about_me:
+  other: 關於我 →
+all_categories:
+  other: 所有分類 →
+recent:
+  other: 最近更新
+article_archive:
+  other: 文章歸檔
+count:
+  other: ' 篇'
+year_suffix:
+  other: ' 年'
+archive_order:
+  other: ' 篇文章 · 置頂優先，其餘按時間排序'
+empty:
+  other: 尚未新增。
+visit:
+  other: 造訪
+topic_suffix:
+  other: ' 技術專題'
+series_intro:
+  other: ' 篇已有筆記，整理相關實務、疑難排解與使用經驗。'
+browse_topic:
+  other: 瀏覽專題 →
+projects_intro:
+  other: 記錄你的專案與作品。
+no_projects:
+  other: 尚未新增專案。
+links_resources:
+  other: 友站與資源
+links_intro:
+  other: 值得反覆造訪的個人部落格與技術資源。
+personal_links:
+  other: 個人友站
+no_friends:
+  other: 尚未新增個人友站。
+resources:
+  other: 技術資源
+page_views:
+  other: 頁面瀏覽量
+views:
+  other: 閱讀量
+counting:
+  other: 統計中…
+published:
+  other: 發佈於
+share:
+  other: 分享文章
+copy_link:
+  other: 複製連結
+comments:
+  other: 留言
+comment_note:
+  other: 使用 GitHub 登入後可發表留言。
+not_found:
+  other: 找不到頁面
+page_missing:
+  other: 此頁面不存在。
+back_to_top:
+  other: 回到頂部
+back_blog:
+  other: 返回部落格
+copy_code:
+  other: 複製程式碼
+copied:
+  other: 已複製
+copy_manual:
+  other: 請手動選取複製
+link_copied:
+  other: 連結已複製
+copy_address:
+  other: 請複製網址列連結
+unavailable:
+  other: 暫時無法使用
+diagram_source:
+  other: 查看圖表原始碼
+powered_by:
+  other: Powered by Hugo · Theme Pine
+theme_badge:
+  other: Pine 主題
+author:
+  other: 作者
+pinned_articles_jump:
+  other: 置頂文章 ↓
+archive_jump:
+  other: 文章歸檔 →
+back_blog_jump:
+  other: 返回部落格 →
+year_separator:
+  other: ' 年 · '
+published_prefix:
+  other: '發佈於 '
+notes_one:
+  other: ' 篇筆記 · 按主題整理'
+by_category_one:
+  other: ' 篇文章 · 按分類展開'
+tag_count_one:
+  other: ' 個標籤 · '
+tagged_count_one:
+  other: ' 篇已標記文章'
+related_count_one:
+  other: ' 篇相關文章'
+note_count_one:
+  other: ' 篇筆記'
+post_count_one:
+  other: ' 篇文章'
+category_count_one:
+  other: ' 個分類'
+count_one:
+  other: ' 篇'
+archive_order_one:
+  other: ' 篇文章 · 置頂優先，其餘按時間排序'
+series_intro_one:
+  other: ' 篇已有筆記，整理相關實務、疑難排解與使用經驗。'
+hugo_desc:
+  other: 靜態網站產生器
