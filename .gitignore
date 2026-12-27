@@ -1,0 +1,7 @@
+.DS_Store
+public/
+resources/_gen/
+.hugo_build.lock
+exampleSite/public/
+exampleSite/resources/_gen/
+exampleSite/.hugo_build.lock

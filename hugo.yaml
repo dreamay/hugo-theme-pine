@@ -1,0 +1,94 @@
+defaultContentLanguage: zh-cn
+enableRobotsTXT: true
+taxonomies:
+  category: categories
+  tag: tags
+markup:
+  highlight:
+    noClasses: false
+    lineNos: false
+    guessSyntax: false
+  goldmark:
+    renderer:
+      unsafe: false
+    extensions:
+      footnote: true
+      table: true
+      taskList: true
+      strikethrough: true
+      passthrough:
+        enable: false
+        delimiters:
+          block:
+          - - \[
+            - \]
+          - - $$
+            - $$
+          inline:
+          - - \(
+            - \)
+  tableOfContents:
+    startLevel: 2
+    endLevel: 4
+    ordered: false
+params:
+  profile:
+    enable: false
+    avatar: ''
+    bio: ''
+    contacts: []
+    logo: ''
+    favicon: ''
+    hero_image: ''
+    name: ''
+    tagline: ''
+    hero_eyebrow: ''
+    hero_status: ''
+    hero_title: ''
+    intro: ''
+  footer_brand: ''
+  group_order: []
+  article_order: []
+  article_tags: true
+  back_to_top: true
+  search_full_text: true
+  color_mode: true
+  tag_pages: true
+  tag_nav: true
+  tag_exclude: []
+  featured_labels: {}
+  project_categories: []
+  projects_title: ''
+  projects_intro: ''
+  about_title: ''
+  about_intro: ''
+  about_custom_layout: false
+  featured_categories: []
+  pinned_limit: 6
+  recent_limit: 6
+  pinned_articles: []
+  projects: []
+  friends: []
+  resources:
+  - name: Hugo
+    description: ''
+    url: https://gohugo.io/
+  comments:
+    enable: false
+    repo: ''
+    repo_id: ''
+    category: Announcements
+    category_id: ''
+  guestbook:
+    enable: false
+  pageview:
+    enable: false
+  noindex: false
+  markdown:
+    mermaid: false
+    math: false
+  main_sections:
+  - blog
+  - posts
+  blog_path: blog
+  description: ''
