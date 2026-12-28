@@ -35,7 +35,7 @@ pages, article pages, archives, category/tag pages, 404 and redirect aliases:
 
 This development check requires Hugo and Python 3 only; the theme and Hugo
 build itself add no dependency. It does not call the counter provider.
-The 12 local fixture builds cover 264 rendered HTML files.
+The 12 local fixture builds cover 264 rendered HTML files. All non-redirect pages retain the complete footer, including overview, tag/category lists and archive, even with the site counter disabled.
 
 Additional development verification with Chromium at 1440, 1024, 768, 375
 and 320px confirmed desktop copyright/site counter grouping and right theme

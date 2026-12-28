@@ -25,6 +25,7 @@ class Scan(HTMLParser):
         super().__init__()
         self.ids = Counter()
         self.classes = set()
+        self.footers = 0
         self.text = []
         self.directory_controls = []
         self.feed(html)
@@ -36,6 +37,7 @@ class Scan(HTMLParser):
         if tag == "button" and "pine-directory-toggle" in attrs.get("class", "").split():
             self.directory_controls.append(attrs)
         if tag == "footer":
+            self.footers += 1
             self.classes.update(attrs.get("class", "").split())
 
     def handle_data(self, text):
@@ -70,12 +72,17 @@ def check_output(build, page_enabled, site_enabled, lang):
         assert scan.ids["busuanzi_value_site_pv"] == expected_site, rel
         if expected_site:
             assert LABELS[lang] in "".join(scan.text), rel
-            compact = rel.startswith(("categories/", "tags/")) or rel in {"archive/index.html", "blog/index.html"}
-            assert ("pine-site-pv-only" if compact else "pine-sitefooter-with-pv") in scan.classes, rel
-            if not compact:
-                assert "pine-footer-copyright" in html and "pine-footer-credit" in html, rel
+            assert "pine-sitefooter-with-pv" in scan.classes, rel
+            assert "pine-footer-copyright" in html and "pine-footer-credit" in html, rel
         else:
             assert LABELS[lang] not in "".join(scan.text), rel
+        # Every rendered page has the full footer even when PV is disabled;
+        # redirect aliases do not acquire a footer or count a visit.
+        assert scan.footers == int(not alias), rel
+        if not alias:
+            assert "sitefooter" in scan.classes and "footer-mark" in html, rel
+            assert "https://gohugo.io/" in html and "https://github.com/dreamay/hugo-theme-pine" in html, rel
+            assert "pine-site-pv-only" not in scan.classes, rel
         pages += 1
         article_counters += expected_page
         site_counters += expected_site
