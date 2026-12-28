@@ -1,6 +1,6 @@
 # Pine for Hugo 🌲
 
-**Demos and documentation:** [Hugo demo](https://mxsong.com/) · [Hexo demo](https://hexo.mxsong.com/) · [Pine documentation (Hugo)](https://pine-docs.mxsong.com/en/hugo/)
+**Demos and documentation:** [Hugo demo](https://hugo.mxsong.com/) · [Hexo demo](https://hexo.mxsong.com/) · [Pine documentation (Hugo)](https://pine-docs.mxsong.com/en/hugo/)
 
 <img src="https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/static/pine.svg" alt="Pine logo" width="72">
 

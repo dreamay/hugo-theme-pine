@@ -1,6 +1,6 @@
 # Pine for Hugo 🌲
 
-**演示与文档：** [Hugo 官方演示](https://mxsong.com/) · [Hexo 官方演示](https://hexo.mxsong.com/) · [Pine 官方文档（Hugo）](https://pine-docs.mxsong.com/hugo/)
+**演示与文档：** [Hugo 官方演示](https://hugo.mxsong.com/) · [Hexo 官方演示](https://hexo.mxsong.com/) · [Pine 官方文档（Hugo）](https://pine-docs.mxsong.com/hugo/)
 
 <img src="https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/static/pine.svg" alt="Pine logo" width="72">
 
