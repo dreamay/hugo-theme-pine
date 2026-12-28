@@ -1,4 +1,4 @@
-# Pine Hugo 1.3.7 — Verification
+# Pine Hugo 1.3.8 — Verification
 
 Tested with the official **Hugo 0.173.1 Linux/amd64 standard edition**.
 
@@ -92,3 +92,7 @@ storage and no-JavaScript fallbacks remain intact.
 Run `python3 tests/verify-labels.py` for the three locale default homepage,
 blog overview and tag index labels, explicit custom title preservation, and
 deterministic count-descending / exact UTF-8 label-ascending tag ordering.
+
+## v1.3.8 complete responsive list-page footer
+
+Blog overview, tag and category lists and archive reuse the complete site footer whether counters are enabled or disabled. Development browser checks exercised desktop directory expanded, collapsed and restored layouts and mobile drawers across 320–1920px; the footer follows the available content width, wraps credits on narrow content columns, and exposes exactly one optional site counter.
