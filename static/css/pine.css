@@ -230,3 +230,9 @@ header .themebadge:focus-visible,.text .sitefooter a:focus-visible{outline:2px s
 @media(min-width:731px) and (max-width:1150px){
  :root[data-pine-directory-collapsed="true"] .layout:not(.landing){grid-template-columns:minmax(0,1fr)}
 }
+
+/* Keep the card's original flex sizing with two independent project actions. */
+.projects-grid .project-actions{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.projects-grid .project-actions .arrow{margin-top:0;padding-top:10px;text-decoration:none;color:var(--accent)}
+.projects-grid .project-actions .arrow:hover{text-decoration:underline}
+.projects-grid .project-actions .arrow:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}

@@ -1,0 +1,19 @@
+{{- /* Only safe HTTP(S) destinations and site-relative paths. Do not fail a
+       build on invalid optional configuration. */ -}}
+{{- $out := "" -}}
+{{- if and . (eq (printf "%T" .) "string") -}}
+  {{- $url := strings.TrimSpace . -}}
+  {{- if and $url (not (findRE "[\\s\\x00-\\x1f\\x7f\\\\]" $url)) (not (strings.HasPrefix $url "//")) -}}
+    {{- with try (urls.Parse $url) -}}
+      {{- if not .Err -}}
+        {{- $parsed := .Value -}}
+        {{- if and (in (slice "http" "https") (lower $parsed.Scheme)) $parsed.Hostname (not $parsed.User) (or (not $parsed.Port) (le (int $parsed.Port) 65535)) -}}
+          {{- $out = $url -}}
+        {{- else if and (not $parsed.Scheme) (not $parsed.Host) $parsed.Path (not (strings.HasPrefix $parsed.Path "//")) (not (findRE "(^|/)\\.\\.(/|$)" $parsed.Path)) (not (findRE "[:\\\\]" $parsed.Path)) -}}
+          {{- $out = (strings.TrimPrefix "/" $url) | relURL -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

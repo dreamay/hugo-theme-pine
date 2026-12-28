@@ -102,6 +102,8 @@ browse_all:
   other: Browse all articles →
 view_projects:
   other: View projects
+project_overview:
+  other: Project overview
 post_count:
   other: ' articles'
 category_count:

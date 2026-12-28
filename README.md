@@ -4,13 +4,13 @@
 
 <img src="https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/static/pine.svg" alt="Pine logo" width="72">
 
-**Hugo 原生主题 · 1.4.0**
+**Hugo 原生主题 · 1.3.6**
 
 Pine 的 Hugo 版本由 **MXSONG** 开发。它延续 [Hexo 版 Pine](https://github.com/dreamay/hexo-theme-pine) 的松林主视觉、清晰的博客目录及专注文档阅读布局，使用 Hugo 原生 Go 模板、Goldmark、Chroma 和静态资源重新实现生成层。不是 Hexo 主题的兼容插件，也不需要 Node.js、npm 或后端服务来构建与托管博客。
 
 [English README](README.en.md) · [主题源码](https://github.com/dreamay/hugo-theme-pine) · [Hugo 官网](https://gohugo.io/)
 
-> 这是与 Hexo Pine 1.4.0 对齐的独立 Hugo 版本。示例站点为原创演示内容，不包含作者原有博客文章、真实评论配置或凭据。
+> 这是与 Hexo Pine 1.3.6 对齐的独立 Hugo 版本。示例站点为原创演示内容，不包含作者原有博客文章、真实评论配置或凭据。
 
 ![Pine for Hugo homepage](https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/images/screenshot.png)
 
@@ -140,6 +140,7 @@ params:
     - name: 示例项目
       description: 一个开源项目
       url: https://example.org/
+      intro_url: /projects/my-project/  # 可选
       tags: [Hugo, Go]
   friends:
     - name: 朋友的博客
@@ -152,6 +153,8 @@ params:
 ```
 
 `profile.logo`、`favicon`、`avatar`、`hero_image` 可指向本地静态资源或 HTTPS 图片；默认使用 Pine 自带 SVG。项目和友链内容由站点自行配置，不包含主题作者的个人项目。顶部 Pine 与底部 Theme Pine 链接到 Hugo 主题仓库，Powered by Hugo 链接到官网。
+
+项目卡片可选 `intro_url`（站内路径或完整 HTTP(S) URL）：填写后会显示独立的「项目简介」链接，与「查看项目」并列；未填或无效则保留原卡片。站内介绍页可创建 `content/project-my-project.md`，在 front matter 中填写 `title`、`url: /projects/my-project/`；正文使用 Markdown，不设置 `layout: projects`。该普通页面不属于默认博客文章目录，也不会进入博客搜索索引。
 
 `color_mode: false` 固定浅色；`back_to_top: false` 关闭回到顶部；`search_full_text: false` 仅搜索标题，不生成全文索引。全文索引按需加载、同源访问且仅包含公开文章的标题、分类、链接与渲染文本；`search: false`、`noindex: true`、`hidden: true` 的文章及草稿不进入全文索引（文章目录标题在实际公开页面仍可能显示）。不要把隐藏 HTML 当作私密内容。
 

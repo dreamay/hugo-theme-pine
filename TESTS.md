@@ -1,4 +1,4 @@
-# Pine Hugo 1.4.0 — Verification
+# Pine Hugo 1.3.6 — Verification
 
 Tested with the official **Hugo 0.173.1 Linux/amd64 standard edition**.
 
@@ -25,7 +25,7 @@ Expected: the original demo contains 3 posts, 2 categories, 5 tags; the public o
 
 Third-party comment sign-in/posting, live pageview counting and live CDN Mermaid rendering are not performed in the default demo. These require users' own valid integrations and network access; optional configuration and fallback markup were tested. The original Hexo theme and existing user blog are untouched.
 
-## v1.4.0 optional site-wide pageview regression
+## v1.3.6 optional site-wide pageview regression
 
 The counters default to disabled. Test all four combinations of the two options
 in Simplified Chinese, Traditional Chinese and English, including regular
@@ -48,7 +48,7 @@ unavailable message. Disabled counters, 404 and redirect documents send no
 counting request. The request key is the current origin plus path.
 
 
-## v1.4.0 desktop directory visibility
+## v1.3.6 desktop directory visibility
 
 The fixture test above also checks a single, localized, initially hidden desktop
 control referencing the directory on every non-landing page (none on landing
@@ -62,3 +62,16 @@ across pages and open tabs, with focus returned to the desktop toggle before
 a storage event hides the focused directory. Invalid or blocked localStorage
 falls back to expanded, and without JavaScript the directory stays expanded
 with no inactive button.
+
+
+## v1.3.6 optional project introductions
+
+Run `python3 tests/verify-project-intro.py` to verify 25 configurations in
+three locales at root and path-prefixed base URLs (150 cards total). Safe internal
+and HTTP(S) URLs generate two independent project action links; absent, empty or
+invalid settings preserve the original linked card. The fixture also verifies
+that a normal Markdown introduction at `/projects/my-project/` is rendered, but
+not listed in the blog, archive, homepage article feeds or search index.
+Chromium tests at 1440, 1024, 768, 375 and 320 px confirm action placement and
+width, independent keyboard access, light/dark colors, no horizontal overflow,
+and actual local navigation through the intro link under a prefixed base URL.

@@ -102,6 +102,8 @@ browse_all:
   other: 浏览全部文章 →
 view_projects:
   other: 查看项目
+project_overview:
+  other: 项目简介
 post_count:
   other: ' 篇文章'
 category_count:
