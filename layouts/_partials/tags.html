@@ -1,5 +1,13 @@
-{{- $list := slice -}}{{- $excluded := .Site.Params.tag_exclude | default slice -}}
-{{- range .Site.Taxonomies.tags.ByCount -}}
-  {{- if not (or (in $excluded .Name) (in $excluded .Page.Title)) }}{{ $list = $list | append . }}{{ end -}}
+{{- $rows := slice -}}{{- $list := slice -}}{{- $excluded := .Site.Params.tag_exclude | default slice -}}
+{{- $terms := .Site.Taxonomies.tags.ByCount -}}{{- $maxCount := 0 -}}
+{{- range first 1 $terms -}}{{ $maxCount = .Count }}{{- end -}}
+{{- range $terms -}}
+  {{- if not (or (in $excluded .Name) (in $excluded .Page.Title)) -}}
+    {{- /* Count descending; equal counts order by exact display label UTF-8 bytes,
+           matching Hexo's deterministic cross-language order. */ -}}
+    {{- $key := printf "%020d-%x-%x" (sub $maxCount .Count) .Page.Title .Name -}}
+    {{- $rows = $rows | append (dict "key" $key "term" .) -}}
+  {{- end -}}
 {{- end -}}
+{{- range sort $rows "key" "asc" -}}{{ $list = $list | append .term }}{{- end -}}
 {{- return $list -}}

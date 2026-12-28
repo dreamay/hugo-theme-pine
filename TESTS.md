@@ -1,4 +1,4 @@
-# Pine Hugo 1.3.6 — Verification
+# Pine Hugo 1.3.7 — Verification
 
 Tested with the official **Hugo 0.173.1 Linux/amd64 standard edition**.
 
@@ -75,3 +75,20 @@ not listed in the blog, archive, homepage article feeds or search index.
 Chromium tests at 1440, 1024, 768, 375 and 320 px confirm action placement and
 width, independent keyboard access, light/dark colors, no horizontal overflow,
 and actual local navigation through the intro link under a prefixed base URL.
+
+## v1.3.7 directory-heading control placement
+
+The desktop toggle now appears beside the category expand/collapse button in
+the sidebar heading, rather than the site header. On collapse, the same
+accessible control moves into a 42px sticky restoration rail without covering
+the document or TOC. Actual Chromium tests at 1440, 1280, 1151, 1024, 768
+and 731px across blog, article, archive, tags and categories verify positioning,
+keyboard focus, original category toggle state, and unchanged footer HTML.
+Three languages and long directory headings fit without overlapping either
+control. Mobile at 730, 375 and 320px retains its original drawer, search and
+Escape behavior. Cross-page and cross-tab persistence, dark mode, blocked
+storage and no-JavaScript fallbacks remain intact.
+
+Run `python3 tests/verify-labels.py` for the three locale default homepage,
+blog overview and tag index labels, explicit custom title preservation, and
+deterministic count-descending / exact UTF-8 label-ascending tag ordering.

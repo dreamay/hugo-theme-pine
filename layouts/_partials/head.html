@@ -1,6 +1,6 @@
 {{- $profile := .Site.Params.profile | default (dict) -}}
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ .Title | default .Site.Title }}{{ if not .IsHome }} · {{ .Site.Title }}{{ end }}</title>
+<title>{{ (partial "page-labels.html" .).title }}{{ if not .IsHome }} · {{ .Site.Title }}{{ end }}</title>
 <link rel="icon" type="image/svg+xml" href="{{ partial "asset-url.html" ($profile.favicon | default "pine.svg") }}">
 <meta name="robots" content="{{ if or .Site.Params.noindex .Params.noindex }}noindex,follow{{ else }}index,follow{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">

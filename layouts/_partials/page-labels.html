@@ -1,0 +1,16 @@
+{{- /* Localize built-in index labels, without changing page metadata or custom titles. */ -}}
+{{- $title := .Title | default .Site.Title -}}
+{{- $crumb := $title -}}
+{{- $plain := lower $title -}}
+{{- if .IsHome -}}
+  {{- if or (eq $title .Site.Title) (in (slice "home" "主页" "主頁" "首页" "首頁" (lower (i18n "home"))) $plain) -}}
+    {{- $crumb = i18n "home" -}}
+  {{- end -}}
+{{- else if and (eq .Kind "section") (in (slice "blog" "posts" "博客" "部落格" "博客概览" "部落格總覽" (lower (i18n "blog")) (lower (i18n "blog_overview"))) $plain) -}}
+  {{- $title = i18n "blog_overview" -}}
+  {{- $crumb = i18n "blog" -}}
+{{- else if and (eq .Kind "taxonomy") (eq .Data.Plural "tags") (in (slice "tags" "标签" "標籤" "文章标签" "文章標籤" "article tags" (lower (i18n "tags")) (lower (i18n "article_tags"))) $plain) -}}
+  {{- $title = i18n "article_tags" -}}
+  {{- $crumb = i18n "tags" -}}
+{{- end -}}
+{{- return (dict "title" $title "crumb" $crumb) -}}

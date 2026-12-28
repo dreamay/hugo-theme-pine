@@ -4,7 +4,7 @@
 
 <img src="https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/static/pine.svg" alt="Pine logo" width="72">
 
-**Hugo-native theme · 1.3.6**
+**Hugo-native theme · 1.3.7**
 
 Pine for Hugo is a separate native Hugo edition of [Pine for Hexo](https://github.com/dreamay/hexo-theme-pine), developed by **MXSONG**. It preserves the original forest hero, compact personal home page, organized article directory and focused reading layout while rebuilding the generation layer with Hugo Go templates, Goldmark and Chroma. No Node.js, npm or backend service is needed to build or host the theme.
 
@@ -14,7 +14,7 @@ Pine for Hugo is a separate native Hugo edition of [Pine for Hexo](https://githu
 
 ## Features
 
-Home profile, pinned and recent posts, topics, expandable category directory (desktop header toggle hides the whole sidebar and remembers the preference; mobile keeps its directory drawer), article TOC, tags, archives, client-side full-text search, light/dark appearance, responsive reading layout, back-to-top, code highlighting/copy, Projects, Links and About pages, optional Giscus comments/guestbook and third-party article and site-wide view counters, plus Simplified Chinese, Traditional Chinese and English interface catalogs. Native Hugo Markdown supports tables, task lists, footnotes, links and page bundles; optional native MathML and Mermaid are configurable.
+Home profile, pinned and recent posts, topics, expandable category directory (desktop directory-heading toggle hides the whole sidebar and remembers the preference; mobile keeps its directory drawer), article TOC, tags, archives, client-side full-text search, light/dark appearance, responsive reading layout, back-to-top, code highlighting/copy, Projects, Links and About pages, optional Giscus comments/guestbook and third-party article and site-wide view counters, plus Simplified Chinese, Traditional Chinese and English interface catalogs. Native Hugo Markdown supports tables, task lists, footnotes, links and page bundles; optional native MathML and Mermaid are configurable.
 
 ## Preview the independent example site
 
@@ -149,7 +149,7 @@ Both view counters are disabled by default and can be enabled independently. Set
 
 Run `hugo --minify` and publish only `public/` to GitHub Pages or your preferred static hosting provider. Configure your actual `baseURL`, including any path prefix and trailing slash. The Hugo project, Markdown source and credentials are not required in the published site.
 
-This edition is aligned with Pine for Hexo 1.3.6. Releases are maintained independently. The Hexo theme and any existing Hexo sites remain independent.
+This edition is aligned with Pine for Hexo 1.3.7. Releases are maintained independently. The Hexo theme and any existing Hexo sites remain independent.
 
 MIT License · Copyright (c) 2026 [MXSONG](https://mxsong.com/). The original Pine design, SVGs, CSS and browser logic are reused under the MIT license and the Hugo generator is implemented independently. The author's blog content is not included.
 
