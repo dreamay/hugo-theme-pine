@@ -144,10 +144,39 @@ if(searchInput&&searchPanel){
  // A restored browser search value should not disagree with displayed results.
  if(searchInput.value.trim())update();
 }
+// Desktop directory preference is independent of mobile drawer and category groups.
+const directoryToggle=document.querySelector('.pine-directory-toggle');
+const desktopDirectory=window.matchMedia('(min-width:731px)');
+if(directoryToggle){
+ const key='pine-directory-collapsed',root=document.documentElement;
+ let collapsed=false;
+ try{collapsed=localStorage.getItem(key)==='true';}catch{}
+ const update=(value,persist=false)=>{
+  collapsed=value;
+  if(collapsed&&desktopDirectory.matches&&document.querySelector('#pine-directory')?.contains(document.activeElement))directoryToggle.focus();
+  if(collapsed)root.dataset.pineDirectoryCollapsed='true';else delete root.dataset.pineDirectoryCollapsed;
+  const label=t(collapsed?'open_directory':'collapse_directory');
+  directoryToggle.setAttribute('aria-expanded',String(!collapsed));
+  directoryToggle.setAttribute('aria-label',label);directoryToggle.title=label;
+  if(persist)try{localStorage.setItem(key,String(collapsed));}catch{}
+ };
+ directoryToggle.addEventListener('click',()=>update(!collapsed,true));
+ window.addEventListener('storage',event=>{
+  if(event.key===key||event.key===null)update(event.newValue==='true');
+ });
+ update(collapsed);directoryToggle.hidden=false;
+}
+
 const menuBtn=document.querySelector('.mobile'),side=document.querySelector('.sidebar');
 if(menuBtn&&side){
  const setMenu=open=>{side.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',String(open));};
  menuBtn.addEventListener('click',()=>setMenu(!side.classList.contains('open')));
+ desktopDirectory.addEventListener('change',event=>{
+  if(event.matches){
+   if(document.documentElement.dataset.pineDirectoryCollapsed==='true'&&side.contains(document.activeElement))directoryToggle?.focus();
+   setMenu(false);
+  }else if(document.activeElement===directoryToggle)menuBtn.focus();
+ });
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open')){setMenu(false);menuBtn.focus();}});
  side.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
 }
@@ -194,7 +223,38 @@ if(share)share.addEventListener('click',async()=>{const url=share.dataset.url;tr
  const ok=await copyText(url);share.textContent=ok?t('link_copied'):t('copy_address');setTimeout(()=>share.textContent=t('share'),1800);});
 const copyLink=document.querySelector('.copy-link');
 if(copyLink)copyLink.addEventListener('click',async()=>{const ok=await copyText(copyLink.dataset.url);copyLink.textContent=ok?t('copied'):t('copy_address');setTimeout(()=>copyLink.textContent=t('copy_link'),1800);});
-const view=document.querySelector('#busuanzi_value_page_pv');if(view){const count=async(method)=>{const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);try{const r=await fetch('https://bsz.iirose.cn/api',{method,headers:{'x-bsz-referer':location.origin+location.pathname},credentials:'omit',signal:ctrl.signal});if(!r.ok)throw Error('counter offline');const v=await r.json();if(!v.success||!Number.isFinite(v.data?.page_pv))throw Error('invalid count');return v.data.page_pv;}finally{clearTimeout(timer)}};count('POST').catch(()=>count('GET')).then(n=>view.textContent=n.toLocaleString(document.documentElement.lang || 'zh-CN')).catch(()=>view.textContent=t('unavailable'));}
+// One reporting request updates whichever page/site view counters are enabled.
+const view=document.querySelector('#busuanzi_value_page_pv');
+const siteView=document.querySelector('#busuanzi_value_site_pv');
+if((view||siteView)&&!window.__pinePageviewStarted){
+  window.__pinePageviewStarted=true;
+  const fields=[['page_pv',view],['site_pv',siteView]].filter(([,el])=>el);
+  const count=async(method)=>{
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(),20000);
+    try{
+      const r=await fetch('https://bsz.iirose.cn/api',{method,headers:{'x-bsz-referer':location.origin+location.pathname},credentials:'omit',signal:ctrl.signal});
+      if(!r.ok)throw Error('counter offline');
+      const v=await r.json();
+      if(!v.success||typeof v.data!=='object'||v.data===null)throw Error('invalid count');
+      return v.data;
+    }finally{clearTimeout(timer)}
+  };
+  const show=(data,pending)=>pending.filter(([field,el])=>{
+    const n=data[field];
+    if(!Number.isSafeInteger(n)||n<0)return true;
+    el.textContent=n.toLocaleString(document.documentElement.lang||'zh-CN');
+    return false;
+  });
+  // A failed POST might have been recorded; never report twice. GET only
+  // fills unavailable fields, preserving any valid counts from the POST.
+  (async()=>{
+    let pending=fields;
+    try{pending=show(await count('POST'),pending)}catch{}
+    if(pending.length){try{pending=show(await count('GET'),pending)}catch{}}
+    pending.forEach(([,el])=>{el.textContent=t('unavailable')});
+  })();
+}
 
 const mermaidSrc=document.currentScript?.dataset.mermaidSrc;
 if(mermaidSrc)import(mermaidSrc).then(async({default:mermaid})=>{

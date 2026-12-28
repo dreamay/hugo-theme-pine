@@ -4,24 +4,24 @@
 
 <img src="https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/static/pine.svg" alt="Pine logo" width="72">
 
-**Hugo 原生主题 · 1.3.5**
+**Hugo 原生主题 · 1.4.0**
 
 Pine 的 Hugo 版本由 **MXSONG** 开发。它延续 [Hexo 版 Pine](https://github.com/dreamay/hexo-theme-pine) 的松林主视觉、清晰的博客目录及专注文档阅读布局，使用 Hugo 原生 Go 模板、Goldmark、Chroma 和静态资源重新实现生成层。不是 Hexo 主题的兼容插件，也不需要 Node.js、npm 或后端服务来构建与托管博客。
 
 [English README](README.en.md) · [主题源码](https://github.com/dreamay/hugo-theme-pine) · [Hugo 官网](https://gohugo.io/)
 
-> 这是与 Hexo Pine 1.3.5 对齐的独立 Hugo 版本。示例站点为原创演示内容，不包含作者原有博客文章、真实评论配置或凭据。
+> 这是与 Hexo Pine 1.4.0 对齐的独立 Hugo 版本。示例站点为原创演示内容，不包含作者原有博客文章、真实评论配置或凭据。
 
 ![Pine for Hugo homepage](https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/images/screenshot.png)
 
 ## 功能
 
 - 松林主视觉、个人简介、置顶文章、技术专题、最近更新。
-- 博客概览、可展开/折叠的分类目录、文章章节目录、标签汇总与详情、归档。
+- 博客概览、可展开/折叠的分类目录（桌面顶栏按钮可整栏收起、记住偏好，移动端保持目录抽屉）、文章章节目录、标签汇总与详情、归档。
 - 本地全文搜索（标题、正文、代码；中英文、多关键词、摘要高亮）；索引加载失败回退标题搜索。搜索数据来自公开渲染文本。
 - 浅色 / 深色模式（首次访问默认浅色、记住选择）；顶栏最右端独立切换，移动端目录，回到顶部。
 - Hugo Markdown、表格、任务列表、脚注、Chroma 代码高亮、代码复制；可选原生 MathML 公式和 Mermaid 图表。
-- 项目、友链、关于；可选 Giscus 文章评论与独立留言板、第三方阅读量。
+- 项目、友链、关于；可选 Giscus 文章评论与独立留言板、第三方文章阅读量与全站访问量。
 - 简体中文、繁體中文、English 界面；内容按原文呈现。
 - 原生 Hugo 的 HTML、RSS、Sitemap、robots.txt 与文章 slug；canonical、描述和 favicon。
 - 静态资源独立；不带任何真实账户、个人文章或私有配置。
@@ -194,9 +194,12 @@ params:
     enable: true
   pageview:
     enable: false
+    site_enable: false
 ```
 
-留言板与文章评论使用不同讨论标识：关于页为固定 `pine-guestbook:about`，文章为 `pine:` 加 Hugo 内容路径。修改内容路径时应考虑讨论迁移。评论者需要 GitHub 登录，评论内容在自己的 Discussions 仓库中。不要把 GitHub Token 或密码写到站点配置。阅读量启用后使用兼容不蒜子的第三方接口，并非独立读者数；服务失败显示暂不可用。
+留言板与文章评论使用不同讨论标识：关于页为固定 `pine-guestbook:about`，文章为 `pine:` 加 Hugo 内容路径。修改内容路径时应考虑讨论迁移。评论者需要 GitHub 登录，评论内容在自己的 Discussions 仓库中。不要把 GitHub Token 或密码写到站点配置。
+
+阅读量与全站访问量均默认关闭，可独立配置。`pageview.enable: true` 在文章底部显示文章阅读量，`pageview.site_enable: true` 在页脚版权信息旁显示全站访问量（没有原页脚的概览、归档、分类或标签页会显示简洁的统计底行）。使用兼容不蒜子的第三方接口 `https://bsz.iirose.cn/api`，按当前访问域名和页面路径统计 PV，并非独立读者数；不同域名之间不合并。两项同时开启时只报告一次 POST 并分别显示返回值，必要时用 GET 查询缺失数据；0 正常显示为 0，服务失败显示暂不可用。两项关闭不发起统计请求，404 和跳转别名页不计入访问量。
 
 ## 7. 部署和维护
 

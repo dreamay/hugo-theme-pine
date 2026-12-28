@@ -20,6 +20,8 @@ toc:
   other: On this page
 open_directory:
   other: Open directory
+collapse_directory:
+  other: Collapse directory
 directory:
   other: Blog directory
 toggle_groups:
@@ -150,6 +152,8 @@ page_views:
   other: Page views
 views:
   other: Views
+site_views:
+  other: Site views
 counting:
   other: Counting…
 published:

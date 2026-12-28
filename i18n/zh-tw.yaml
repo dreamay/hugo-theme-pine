@@ -20,6 +20,8 @@ toc:
   other: 本文目錄
 open_directory:
   other: 展開目錄
+collapse_directory:
+  other: 收起目錄
 directory:
   other: 部落格目錄
 toggle_groups:
@@ -150,6 +152,8 @@ page_views:
   other: 頁面瀏覽量
 views:
   other: 閱讀量
+site_views:
+  other: 全站瀏覽量
 counting:
   other: 統計中…
 published:

@@ -85,6 +85,7 @@ params:
     enable: false
   pageview:
     enable: false
+    site_enable: false
   noindex: false
   markdown:
     mermaid: false

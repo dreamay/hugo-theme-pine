@@ -1,4 +1,4 @@
-# Pine Hugo 1.0.0 — Verification
+# Pine Hugo 1.4.0 — Verification
 
 Tested with the official **Hugo 0.173.1 Linux/amd64 standard edition**.
 
@@ -24,3 +24,41 @@ Expected: the original demo contains 3 posts, 2 categories, 5 tags; the public o
 - Actual Chromium browser at 1440px desktop and 375px / 320px phone widths: home hero and cards, category accordion, code and Chinese search results with highlighting, article navigation, TOC, copy-code click with a controlled test clipboard, appearance switching/persistence, back-to-top, mobile directory/search and escape close. No runtime errors or external network requests in the default demo.
 
 Third-party comment sign-in/posting, live pageview counting and live CDN Mermaid rendering are not performed in the default demo. These require users' own valid integrations and network access; optional configuration and fallback markup were tested. The original Hexo theme and existing user blog are untouched.
+
+## v1.4.0 optional site-wide pageview regression
+
+The counters default to disabled. Test all four combinations of the two options
+in Simplified Chinese, Traditional Chinese and English, including regular
+pages, article pages, archives, category/tag pages, 404 and redirect aliases:
+
+    python3 tests/verify-pageview.py
+
+This development check requires Hugo and Python 3 only; the theme and Hugo
+build itself add no dependency. It does not call the counter provider.
+The 12 local fixture builds cover 264 rendered HTML files.
+
+Additional development verification with Chromium at 1440, 1024, 768, 375
+and 320px confirmed desktop copyright/site counter grouping and right theme
+credits, mobile wrapping, footer boundaries, dark mode, and no horizontal
+overflow. All counting responses were isolated test fixtures (no live provider
+request): both counters share one POST; zero is a valid display value; a POST
+failure or missing field may make one GET fallback; valid fields are not
+overwritten by the fallback; invalid or unavailable results show the locale's
+unavailable message. Disabled counters, 404 and redirect documents send no
+counting request. The request key is the current origin plus path.
+
+
+## v1.4.0 desktop directory visibility
+
+The fixture test above also checks a single, localized, initially hidden desktop
+control referencing the directory on every non-landing page (none on landing
+pages or aliases). Browser development checks at 1440, 1280, 1151, 1024, 768
+and 731 px exercise blog overview, article, archives, tags, categories and
+ordinary pages; sidebar hides and releases grid space, existing right TOC and
+content maximum widths are preserved, and Enter/Space work without overflow.
+Tests at 730, 375 and 320 px exercise the existing mobile drawer, search and
+Escape/focus behavior. The preference is independent of color mode and persists
+across pages and open tabs, with focus returned to the desktop toggle before
+a storage event hides the focused directory. Invalid or blocked localStorage
+falls back to expanded, and without JavaScript the directory stays expanded
+with no inactive button.

@@ -20,6 +20,8 @@ toc:
   other: 本文目录
 open_directory:
   other: 展开目录
+collapse_directory:
+  other: 收起目录
 directory:
   other: 博客目录
 toggle_groups:
@@ -150,6 +152,8 @@ page_views:
   other: 页面访问量
 views:
   other: 阅读量
+site_views:
+  other: 全站访问量
 counting:
   other: 统计中…
 published:
