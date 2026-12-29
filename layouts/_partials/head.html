@@ -6,6 +6,6 @@
 <link rel="canonical" href="{{ .Permalink }}">
 <meta name="description" content="{{ .Description | default (.Summary | plainify) | default .Site.Params.description | default $profile.intro | default .Site.Title | plainify | truncate 160 }}">
 {{ if ne .Site.Params.color_mode false }}<script>try{if(localStorage.getItem("pine-color-scheme")==="dark")document.documentElement.dataset.pineTheme="dark"}catch{}</script>{{ end }}
-<link rel="stylesheet" href="{{ "css/pine.css" | relURL }}">
+<link rel="stylesheet" href="{{ "css/pine.css" | relURL }}?rev=20261229-3">
 
 {{ with .Site.Home.OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}

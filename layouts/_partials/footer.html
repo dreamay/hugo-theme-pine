@@ -6,7 +6,7 @@
     {{ if $counter }}{{ partial "site-pageview.html" . }}{{ end }}
   </span>
   <span class="pine-footer-right">
-    {{ with .Site.Home.OutputFormats.Get "RSS" }}<a class="pine-rss" href="{{ .RelPermalink }}" type="application/rss+xml"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg><span>RSS</span></a>{{ end }}
+    {{ with .Site.Home.OutputFormats.Get "RSS" }}<a class="pine-rss" href="{{ .RelPermalink }}" type="application/rss+xml"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> <span>RSS</span></a> {{ end }}
     <span class="pine-footer-credit">Powered by <a href="https://gohugo.io/" rel="noopener noreferrer">Hugo</a> · <a href="https://github.com/dreamay/hugo-theme-pine" rel="noopener noreferrer">Theme Pine</a></span>
   </span>
 </footer>
