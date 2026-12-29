@@ -4,13 +4,17 @@
 
 <img src="https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/static/pine.svg" alt="Pine logo" width="72">
 
-**Hugo-native theme · 1.3.8**
+**Hugo-native theme · 1.3.9**
 
 Pine for Hugo is a separate native Hugo edition of [Pine for Hexo](https://github.com/dreamay/hexo-theme-pine), developed by **MXSONG**. It preserves the original forest hero, compact personal home page, organized article directory and focused reading layout while rebuilding the generation layer with Hugo Go templates, Goldmark and Chroma. No Node.js, npm or backend service is needed to build or host the theme.
 
 [简体中文说明](README.md) · [Theme repository](https://github.com/dreamay/hugo-theme-pine) · [Hugo](https://gohugo.io/)
 
 ![Pine for Hugo homepage](https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/images/screenshot.png)
+
+### 1.3.9 reading and navigation refinements
+
+Header search reuses the local index and distinguishes loading from empty results. Mobile navigation uses a dismissible drawer, with a separate article outline. Recent posts include newly pinned articles; cards prefer an explicit description. The footer links to the native blog-only summary RSS feed (Hugo respects the home RSS output configuration). Reading time is an estimate; an update date appears only if explicit updated or lastmod is later than publication.
 
 ## Features
 
@@ -143,13 +147,13 @@ params:
 
 Configure your own Giscus repository and IDs from [giscus.app](https://giscus.app/) to enable GitHub Discussion comments. The About guestbook uses the independent term `pine-guestbook:about`; article terms use `pine:` plus the Hugo content path. Never put GitHub secrets or passwords in configuration.
 
-Both view counters are disabled by default and can be enabled independently. Set `pageview.enable: true` for article reads and `pageview.site_enable: true` for site-wide views beside the footer copyright (overview, archive, category and tag pages without a footer get a compact statistics row). The third-party Busuanzi-compatible endpoint `https://bsz.iirose.cn/api` counts PV for the current origin and path, not unique visitors; different domains are not combined. With both options enabled, a single POST supplies both fields, with a GET fallback only when needed. Zero is shown as zero, and failed fields display “Unavailable”. When both options are off, no counting request is sent. The 404 and redirect alias pages do not count.
+Both view counters are disabled by default and can be enabled independently. Set `pageview.enable: true` for article reads and `pageview.site_enable: true` for site-wide views beside the footer copyright. The third-party Busuanzi-compatible endpoint `https://bsz.iirose.cn/api` counts PV for the current origin and path, not unique visitors; different domains are not combined. With both options enabled, a single POST supplies both fields, with a GET fallback only when needed. Zero is shown as zero, and failed fields display “Unavailable”. When both options are off, no counting request is sent. The 404 and redirect alias pages do not count.
 
 ## Deploy
 
 Run `hugo --minify` and publish only `public/` to GitHub Pages or your preferred static hosting provider. Configure your actual `baseURL`, including any path prefix and trailing slash. The Hugo project, Markdown source and credentials are not required in the published site.
 
-This edition is aligned with Pine for Hexo 1.3.8. Releases are maintained independently. The Hexo theme and any existing Hexo sites remain independent.
+This edition is aligned with Pine for Hexo 1.3.9. Releases are maintained independently. The Hexo theme and any existing Hexo sites remain independent.
 
 MIT License · Copyright (c) 2026 [MXSONG](https://mxsong.com/). The original Pine design, SVGs, CSS and browser logic are reused under the MIT license and the Hugo generator is implemented independently. The author's blog content is not included.
 

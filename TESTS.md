@@ -1,4 +1,4 @@
-# Pine Hugo 1.3.8 — Verification
+# Pine Hugo 1.3.9 — Verification
 
 Tested with the official **Hugo 0.173.1 Linux/amd64 standard edition**.
 
@@ -96,3 +96,7 @@ deterministic count-descending / exact UTF-8 label-ascending tag ordering.
 ## v1.3.8 complete responsive list-page footer
 
 Blog overview, tag and category lists and archive reuse the complete site footer whether counters are enabled or disabled. Development browser checks exercised desktop directory expanded, collapsed and restored layouts and mobile drawers across 320–1920px; the footer follows the available content width, wraps credits on narrow content columns, and exposes exactly one optional site counter.
+
+## v1.3.9 navigation, search and reading refinements
+
+Local builds and responsive Chromium checks (320, 390, 731, 1024, 1440 and 1920 px) exercised global search, asynchronous loading, mobile menu and independent article TOC with dismissal/focus, desktop directory collapse, dark TOC highlight, horizontal code scrolling and full footer RSS. Root RSS includes public blog posts only; optional counting remains truthful and no provider request is made in development tests. The reading estimate is derived from raw Markdown, and only explicit changed dates are shown. Category names follow locale order while article dates descend unless custom priorities are specified.

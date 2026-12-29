@@ -4,15 +4,19 @@
 
 <img src="https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/static/pine.svg" alt="Pine logo" width="72">
 
-**Hugo 原生主题 · 1.3.8**
+**Hugo 原生主题 · 1.3.9**
 
 Pine 的 Hugo 版本由 **MXSONG** 开发。它延续 [Hexo 版 Pine](https://github.com/dreamay/hexo-theme-pine) 的松林主视觉、清晰的博客目录及专注文档阅读布局，使用 Hugo 原生 Go 模板、Goldmark、Chroma 和静态资源重新实现生成层。不是 Hexo 主题的兼容插件，也不需要 Node.js、npm 或后端服务来构建与托管博客。
 
 [English README](README.en.md) · [主题源码](https://github.com/dreamay/hugo-theme-pine) · [Hugo 官网](https://gohugo.io/)
 
-> 这是与 Hexo Pine 1.3.8 对齐的独立 Hugo 版本。示例站点为原创演示内容，不包含作者原有博客文章、真实评论配置或凭据。
+> 这是与 Hexo Pine 1.3.9 对齐的独立 Hugo 版本。示例站点为原创演示内容，不包含作者原有博客文章、真实评论配置或凭据。
 
 ![Pine for Hugo homepage](https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/images/screenshot.png)
+
+### 1.3.9 阅读与导航体验
+
+顶栏提供全局搜索入口，复用已有全文索引；加载中不误报空结果。手机端主导航进入带关闭按钮和遮罩的抽屉，文章页可打开独立本文目录。最近更新包含最新置顶文章；卡片优先使用 description，无则自动截取。页脚 RSS 链接指向站点的原生文章摘要订阅（Hugo 首页 RSS 可按站点输出配置关闭）。阅读时长为估算；更新时间仅在明确的 updated 或 lastmod 晚于发布日期时显示。
 
 ## 功能
 
