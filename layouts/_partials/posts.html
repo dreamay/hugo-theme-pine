@@ -1,3 +1,3 @@
 {{- $sections := .Site.Params.main_sections | default (slice "blog" "posts") -}}
 {{- $posts := where .Site.RegularPages "Section" "in" $sections -}}
-{{- return $posts.ByDate.Reverse -}}
+{{- return sort (sort $posts "RelPermalink" "asc") "Date" "desc" -}}
