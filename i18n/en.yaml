@@ -230,3 +230,15 @@ series_intro_one:
   other: ' note on practice, troubleshooting, and usage.'
 hugo_desc:
   other: Static site generator
+open_menu:
+  other: 'Menu'
+close:
+  other: 'Close'
+search_title:
+  other: 'Search'
+reading_time:
+  other: '~{{ .Count }} min read'
+updated_prefix:
+  other: 'Updated '
+view_image:
+  other: 'View original image'

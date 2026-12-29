@@ -8,6 +8,6 @@
 {{- $features := $cfg.featured_categories | default slice -}}{{- if not $features }}{{ range first 4 $groups }}{{ $features = $features | append .name }}{{ end }}{{ end -}}
 {{ range $features }}{{ $name := . }}{{ range $groups }}{{ if eq .name $name }}<a class="tile" href="{{ $blogURL }}#topic-{{ .name | anchorize }}"><span class="tag">{{ index ($cfg.featured_labels | default dict) .name | default (i18n "topic") }}</span><b>{{ .name }}</b><small>{{ partial "count.html" (dict "key" "note_count" "count" (len .posts)) }}</small></a>{{ end }}{{ end }}{{ end }}</div>
 <div class="sectionhead"><h2>{{ i18n "recent" }}</h2><a href="{{ partial "page-url.html" (dict "page" . "path" "archive") }}">{{ i18n "archive_jump" }}</a></div>
-<div class="recent-grid">{{ $recent := slice }}{{ range $posts }}{{ if not (in $pins .) }}{{ $recent = $recent | append . }}{{ end }}{{ end }}{{ range first ($cfg.recent_limit | default 6) $recent }}{{ partial "card.html" (dict "post" . "pinned" false) }}{{ end }}</div>
+<div class="recent-grid">{{ range first ($cfg.recent_limit | default 6) $posts }}{{ partial "card.html" (dict "post" . "pinned" false) }}{{ end }}</div>
 {{ partial "footer.html" . }}
 {{ end }}

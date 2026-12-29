@@ -1,0 +1,4 @@
+{{- $text := .post.Description | default .post.Plain | plainify | htmlUnescape -}}
+{{- $text = trim (replaceRE "[\\s\\p{Z}]+" " " $text) " " -}}
+{{- if gt (strings.RuneCount $text) .limit -}}{{- $text = printf "%s…" (trim (substr $text 0 (sub .limit 1)) " ") -}}{{- end -}}
+{{- return $text -}}

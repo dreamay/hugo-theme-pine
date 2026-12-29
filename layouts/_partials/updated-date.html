@@ -1,0 +1,25 @@
+{{- /* Inspect explicit front matter, not Hugo's synthesized lastmod/git/file timestamps. */ -}}
+{{- $page := . -}}{{- $updated := $page.Date -}}
+{{- with $page.File -}}
+  {{- $file := try (readFile .Filename) -}}
+  {{- if and (not $file.Err) (strings.HasSuffix $file.Value $page.RawContent) -}}
+    {{- $front := strings.TrimSpace (strings.TrimSuffix $page.RawContent $file.Value) -}}
+    {{- if or (hasPrefix $front "---") (hasPrefix $front "+++") -}}
+      {{- $front = replaceRE "(?s)^(?:---|\\+\\+\\+)\\s*\\n(.*?)\\n(?:---|\\+\\+\\+)\\s*$" "$1" $front -}}
+    {{- end -}}
+    {{- with $front -}}
+      {{- $parsed := try (transform.Unmarshal .) -}}
+      {{- if and (not $parsed.Err) (reflect.IsMap $parsed.Value) -}}
+        {{- range $key, $value := $parsed.Value -}}
+          {{- if and (in (slice "lastmod" "updated") (lower $key)) $value -}}
+            {{- $candidate := try (time.AsTime $value) -}}
+            {{- if and (not $candidate.Err) ($candidate.Value.After $updated) -}}{{- $updated = $candidate.Value -}}{{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $result := "" -}}
+{{- if and (not $page.Date.IsZero) (ne ($updated.Format "2006-01-02") ($page.Date.Format "2006-01-02")) -}}{{- $result = $updated.Format "2006-01-02" -}}{{- end -}}
+{{- return $result -}}

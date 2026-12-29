@@ -230,3 +230,15 @@ series_intro_one:
   other: ' 篇已有笔记，整理相关实践、排查与使用经验。'
 hugo_desc:
   other: 静态网站生成器
+open_menu:
+  other: '菜单'
+close:
+  other: '关闭'
+search_title:
+  other: '搜索'
+reading_time:
+  other: '约 {{ .Count }} 分钟阅读'
+updated_prefix:
+  other: '更新于 '
+view_image:
+  other: '查看原图'

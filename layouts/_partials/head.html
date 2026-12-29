@@ -8,4 +8,4 @@
 {{ if ne .Site.Params.color_mode false }}<script>try{if(localStorage.getItem("pine-color-scheme")==="dark")document.documentElement.dataset.pineTheme="dark"}catch{}</script>{{ end }}
 <link rel="stylesheet" href="{{ "css/pine.css" | relURL }}">
 
-{{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}
+{{ with .Site.Home.OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}

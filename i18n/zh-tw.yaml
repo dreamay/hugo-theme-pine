@@ -230,3 +230,15 @@ series_intro_one:
   other: ' 篇已有筆記，整理相關實務、疑難排解與使用經驗。'
 hugo_desc:
   other: 靜態網站產生器
+open_menu:
+  other: '選單'
+close:
+  other: '關閉'
+search_title:
+  other: '搜尋'
+reading_time:
+  other: '約 {{ .Count }} 分鐘閱讀'
+updated_prefix:
+  other: '更新於 '
+view_image:
+  other: '檢視原圖'

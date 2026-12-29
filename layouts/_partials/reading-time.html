@@ -1,0 +1,8 @@
+{{- /* Count the raw Markdown consistently in both Pines, ignoring link destinations and HTML tags. */ -}}
+{{- $text := .RawContent -}}
+{{- $text = replaceRE "\\]\\([^\\r\\n)]*\\)" "]" $text -}}
+{{- $text = replaceRE "<[^>\\r\\n]*>" " " $text -}}
+{{- $text = replaceRE "https?://[^\\s<>\\])]+" " " $text -}}
+{{- $cjk := len (findRE "[\\p{Han}\\p{Hiragana}\\p{Katakana}\\p{Hangul}]" $text) -}}
+{{- $words := len (findRE "[\\p{L}\\p{N}]+" (replaceRE "[\\p{Han}\\p{Hiragana}\\p{Katakana}\\p{Hangul}]" " " $text)) -}}
+{{- return (int (math.Max 1 (math.Ceil (add (div (float $cjk) 400.0) (div (float $words) 200.0))))) -}}
