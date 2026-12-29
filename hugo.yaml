@@ -49,6 +49,7 @@ params:
   footer_brand: ''
   footer_copyright: ''
   footer_copyright_url: ''
+  # Optional priority overrides; otherwise category names and newest posts first.
   group_order: []
   article_order: []
   article_tags: true

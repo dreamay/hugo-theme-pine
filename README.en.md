@@ -74,7 +74,7 @@ draft: false
 ---
 ```
 
-The first category is the Pine directory group. Tags cross category boundaries. Both `pin: true` and positive numeric priority are supported; ordered post and group preferences are available. Use stable slugs and Hugo aliases/permalinks for migrations.
+The first category is the Pine directory group. Tags cross category boundaries. Categories default to locale-aware name order (pinyin in Simplified Chinese, uncategorized last); posts within each category are newest first. Both `pin: true` and positive numeric priority are supported; ordered post and group preferences are available. Use stable slugs and Hugo aliases/permalinks for migrations.
 
 All custom settings live in the site's `params:` map; see the theme's `hugo.yaml` for the complete default parameters.
 

@@ -1,7 +1,12 @@
 {{- $posts := partial "posts.html" . -}}
 {{- $names := slice -}}
-{{- range .Site.Params.group_order }}{{ if not (in $names .) }}{{ $names = $names | append . }}{{ end }}{{ end -}}
-{{- range $posts -}}{{- $name := partial "group-name.html" . -}}{{ if not (in $names $name) }}{{ $names = $names | append $name }}{{ end }}{{- end -}}
+{{- $available := slice -}}
+{{- $uncategorized := i18n "uncategorized" -}}
+{{- range $posts -}}{{- $name := partial "group-name.html" . -}}{{ if not (in $available $name) }}{{ $available = $available | append $name }}{{ end }}{{- end -}}
+{{- /* Keep explicit priority order, then append remaining names using the site's locale collation. */ -}}
+{{- range .Site.Params.group_order }}{{ if and (in $available .) (not (in $names .)) }}{{ $names = $names | append . }}{{ end }}{{ end -}}
+{{- range sort $available }}{{ if and (ne . $uncategorized) (not (in $names .)) }}{{ $names = $names | append . }}{{ end }}{{ end -}}
+{{- if and (in $available $uncategorized) (not (in $names $uncategorized)) }}{{ $names = $names | append $uncategorized }}{{ end -}}
 {{- $groups := slice -}}
 {{- $order := .Site.Params.article_order | default slice -}}
 {{- range $names -}}
