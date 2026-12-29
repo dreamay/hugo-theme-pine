@@ -4,13 +4,17 @@
 
 <img src="https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/static/pine.svg" alt="Pine logo" width="72">
 
-**Hugo-native theme · 1.3.9**
+**Hugo-native theme · 1.3.10**
 
 Pine for Hugo is a separate native Hugo edition of [Pine for Hexo](https://github.com/dreamay/hexo-theme-pine), developed by **MXSONG**. It preserves the original forest hero, compact personal home page, organized article directory and focused reading layout while rebuilding the generation layer with Hugo Go templates, Goldmark and Chroma. No Node.js, npm or backend service is needed to build or host the theme.
 
 [简体中文说明](README.md) · [Theme repository](https://github.com/dreamay/hugo-theme-pine) · [Hugo](https://gohugo.io/)
 
 ![Pine for Hugo homepage](https://raw.githubusercontent.com/dreamay/hugo-theme-pine/main/images/screenshot.png)
+
+### 1.3.10 layout fixes
+
+Tags are sorted by name using the site locale. Article metadata and tags use separate rows, RSS sits next to the footer credits with clear spacing, metadata styles are scoped to avoid syntax highlighting collisions, and the stylesheet cache is refreshed. No additional dependencies.
 
 ### 1.3.9 reading and navigation refinements
 
@@ -153,7 +157,7 @@ Both view counters are disabled by default and can be enabled independently. Set
 
 Run `hugo --minify` and publish only `public/` to GitHub Pages or your preferred static hosting provider. Configure your actual `baseURL`, including any path prefix and trailing slash. The Hugo project, Markdown source and credentials are not required in the published site.
 
-This edition is aligned with Pine for Hexo 1.3.9. Releases are maintained independently. The Hexo theme and any existing Hexo sites remain independent.
+This edition is aligned with Pine for Hexo 1.3.10. Releases are maintained independently. The Hexo theme and any existing Hexo sites remain independent.
 
 MIT License · Copyright (c) 2026 [MXSONG](https://mxsong.com/). The original Pine design, SVGs, CSS and browser logic are reused under the MIT license and the Hugo generator is implemented independently. The author's blog content is not included.
 
